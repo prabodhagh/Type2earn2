@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Type2Earn – Earn While You Type</title>
+<meta name="description" content="Improve your typing skills and earn real rewards. Type2Earn is the premium platform where every keystroke counts.">
+<meta name="keywords" content="typing, earn money, typing test, WPM, coins, rewards">
+<meta property="og:title" content="Type2Earn – Earn While You Type">
+<meta property="og:description" content="Premium typing platform where speed meets rewards.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{bg:'#0B1220',surface:'#111827','surface-light':'#1a2332',primary:'#2563EB',emerald:'#10B981',purple:'#8B5CF6',accent:'#F59E0B',danger:'#EF4444'},fontFamily:{display:['Space Grotesk','sans-serif'],mono:['JetBrains Mono','monospace']}}}}
+</script>
+<style>
+:root{--bg:#0B1220;--surface:#111827;--surface-light:#1a2332;--primary:#2563EB;--emerald:#10B981;--purple:#8B5CF6;--accent:#F59E0B;--danger:#EF4444;--white:#F9FAFB;--muted:#6B7280;--border:rgba(255,255,255,0.06);--glass:rgba(17,24,39,0.7)}
+*{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--primary) var(--surface)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;min-height:100vh}
+#particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page{display:none;opacity:0;transform:translateY(20px);transition:opacity .4s ease,transform .4s ease}
+.page.active{display:block;opacity:1;transform:translateY(0)}
+.glass{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px}
+.glass-sm{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:12px}
+.glow-blue{box-shadow:0 0 30px rgba(37,99,235,0.15),0 0 60px rgba(37,99,235,0.05)}
+.glow-emerald{box-shadow:0 0 30px rgba(16,185,129,0.15)}
+.glow-purple{box-shadow:0 0 30px rgba(139,92,246,0.15)}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#1d4ed8);color:#fff;padding:12px 28px;border-radius:12px;border:none;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:all .3s ease;position:relative;overflow:hidden}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,99,235,0.4)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{background:transparent;color:var(--white);padding:12px 28px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);font-family:inherit;font-weight:500;font-size:15px;cursor:pointer;transition:all .3s ease}
+.btn-secondary:hover{border-color:var(--primary);background:rgba(37,99,235,0.1)}
+.btn-emerald{background:linear-gradient(135deg,var(--emerald),#059669);color:#fff;padding:12px 28px;border-radius:12px;border:none;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:all .3s ease}
+.btn-emerald:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(16,185,129,0.4)}
+.btn-danger{background:linear-gradient(135deg,var(--danger),#dc2626);color:#fff;padding:10px 24px;border-radius:12px;border:none;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:all .3s ease}
+.input-field{width:100%;padding:14px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;color:var(--white);font-family:inherit;font-size:15px;transition:all .3s ease;outline:none}
+.input-field:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,0.15)}
+.input-field::placeholder{color:var(--muted)}
+.stat-card{position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0}
+.stat-card.blue::before{background:linear-gradient(90deg,var(--primary),#60a5fa)}
+.stat-card.green::before{background:linear-gradient(90deg,var(--emerald),#34d399)}
+.stat-card.purple::before{background:linear-gradient(90deg,var(--purple),#a78bfa)}
+.stat-card.amber::before{background:linear-gradient(90deg,var(--accent),#fbbf24)}
+.typing-char{display:inline;font-family:'JetBrains Mono',monospace;font-size:18px;line-height:2;letter-spacing:0.5px;transition:color .1s}
+.typing-char.correct{color:var(--emerald)}
+.typing-char.incorrect{color:var(--danger);background:rgba(239,68,68,0.15);border-radius:2px}
+.typing-char.current{border-left:2px solid var(--primary);animation:blink 1s infinite}
+.typing-char.pending{color:var(--muted)}
+@keyframes blink{0%,50%{border-color:var(--primary)}51%,100%{border-color:transparent}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(37,99,235,0.2)}50%{box-shadow:0 0 40px rgba(37,99,235,0.4)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes countUp{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.skeleton{background:linear-gradient(90deg,rgba(255,255,255,0.04) 25%,rgba(255,255,255,0.08) 50%,rgba(255,255,255,0.04) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px}
+.float-anim{animation:float 6s ease-in-out infinite}
+.slide-up{animation:slideUp .6s ease forwards}
+.progress-bar{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.nav-link{position:relative;padding:8px 16px;border-radius:8px;cursor:pointer;transition:all .2s ease;color:var(--muted);font-weight:500;font-size:14px;white-space:nowrap}
+.nav-link:hover,.nav-link.active{color:var(--white);background:rgba(255,255,255,0.05)}
+.nav-link.active::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:20px;height:2px;background:var(--primary);border-radius:1px}
+.tab-btn{padding:10px 20px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:500;cursor:pointer;transition:all .2s ease;font-size:14px}
+.tab-btn.active{background:rgba(37,99,235,0.15);color:var(--primary)}
+.tab-btn:hover:not(.active){color:var(--white)}
+.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.badge-green{background:rgba(16,185,129,0.15);color:var(--emerald)}
+.badge-red{background:rgba(239,68,68,0.15);color:var(--danger)}
+.badge-blue{background:rgba(37,99,235,0.15);color:var(--primary)}
+.badge-purple{background:rgba(139,92,246,0.15);color:var(--purple)}
+.badge-amber{background:rgba(245,158,11,0.15);color:var(--accent)}
+.toast{position:fixed;top:20px;right:20px;z-index:10000;padding:16px 24px;border-radius:12px;font-weight:500;font-size:14px;transform:translateX(120%);transition:transform .4s cubic-bezier(.175,.885,.32,1.275);max-width:380px}
+.toast.show{transform:translateX(0)}
+.toast-success{background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:var(--emerald)}
+.toast-error{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:var(--danger)}
+.toast-info{background:rgba(37,99,235,0.15);border:1px solid rgba(37,99,235,0.3);color:#60a5fa}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal-content{background:var(--surface);border:1px solid var(--border);border-radius:20px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;padding:32px}
+.table-row{transition:background .2s ease}.table-row:hover{background:rgba(255,255,255,0.02)}
+select.input-field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236B7280' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+@media(max-width:768px){.typing-char{font-size:16px;line-height:1.8}.hide-mobile{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+</style>
+</head>
+<body>
+<!-- Particle Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-content" id="modal-body"></div>
+</div>
+
+<!-- App Container -->
+<div id="app" class="relative z-10 min-h-screen flex flex-col">
+
+<!-- Navigation -->
+<nav id="main-nav" class="glass-sm sticky top-0 z-50 mx-3 mt-3 px-4 py-3 flex items-center justify-between" style="display:none">
+  <div class="flex items-center gap-3">
+    <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-white/5 transition lg:hidden" aria-label="Toggle menu"><i class="fas fa-bars text-lg"></i></button>
+    <div class="flex items-center gap-2 cursor-pointer" onclick="navigate('dashboard')">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-purple flex items-center justify-center font-bold text-sm">T2E</div>
+      <span class="font-bold text-lg hide-mobile">Type2Earn</span>
+    </div>
+  </div>
+  <div id="nav-links" class="hidden lg:flex items-center gap-1">
+    <div class="nav-link active" data-page="dashboard" onclick="navigate('dashboard')"><i class="fas fa-chart-line mr-2"></i>Dashboard</div>
+    <div class="nav-link" data-page="typing" onclick="navigate('typing')"><i class="fas fa-keyboard mr-2"></i>Type</div>
+    <div class="nav-link" data-page="wallet" onclick="navigate('wallet')"><i class="fas fa-wallet mr-2"></i>Wallet</div>
+    <div class="nav-link" data-page="leaderboard" onclick="navigate('leaderboard')"><i class="fas fa-trophy mr-2"></i>Leaderboard</div>
+    <div class="nav-link" data-page="achievements" onclick="navigate('achievements')"><i class="fas fa-medal mr-2"></i>Achievements</div>
+    <div class="nav-link" data-page="referrals" onclick="navigate('referrals')"><i class="fas fa-users mr-2"></i>Referrals</div>
+    <div class="nav-link" data-page="admin" onclick="navigate('admin')" id="admin-nav-link" style="display:none"><i class="fas fa-shield-halved mr-2"></i>Admin</div>
+  </div>
+  <div class="flex items-center gap-3">
+    <button class="relative p-2 rounded-lg hover:bg-white/5 transition" onclick="navigate('notifications')" aria-label="Notifications">
+      <i class="fas fa-bell"></i>
+      <span id="notif-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-danger rounded-full text-[10px] font-bold flex items-center justify-center" style="display:none">0</span>
+    </button>
+    <div class="flex items-center gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-white/5 transition" onclick="showProfileMenu()">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-emerald flex items-center justify-center text-sm font-bold" id="nav-avatar">U</div>
+      <span class="text-sm font-medium hide-mobile" id="nav-username">User</span>
+      <i class="fas fa-chevron-down text-xs text-muted hide-mobile"></i>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav Overlay -->
+<div id="mobile-nav" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden" style="display:none">
+  <div class="glass w-72 h-full p-6 flex flex-col gap-2" style="border-radius:0 16px 16px 0">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-purple flex items-center justify-center font-bold text-sm">T2E</div>
+        <span class="font-bold">Type2Earn</span>
+      </div>
+      <button onclick="closeMobileNav()" class="p-2 rounded-lg hover:bg-white/5"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="nav-link active" data-page="dashboard" onclick="navigate('dashboard');closeMobileNav()"><i class="fas fa-chart-line mr-3 w-5"></i>Dashboard</div>
+    <div class="nav-link" data-page="typing" onclick="navigate('typing');closeMobileNav()"><i class="fas fa-keyboard mr-3 w-5"></i>Type & Earn</div>
+    <div class="nav-link" data-page="wallet" onclick="navigate('wallet');closeMobileNav()"><i class="fas fa-wallet mr-3 w-5"></i>Wallet</div>
+    <div class="nav-link" data-page="leaderboard" onclick="navigate('leaderboard');closeMobileNav()"><i class="fas fa-trophy mr-3 w-5"></i>Leaderboard</div>
+    <div class="nav-link" data-page="achievements" onclick="navigate('achievements');closeMobileNav()"><i class="fas fa-medal mr-3 w-5"></i>Achievements</div>
+    <div class="nav-link" data-page="referrals" onclick="navigate('referrals');closeMobileNav()"><i class="fas fa-users mr-3 w-5"></i>Referrals</div>
+    <div class="nav-link" data-page="notifications" onclick="navigate('notifications');closeMobileNav()"><i class="fas fa-bell mr-3 w-5"></i>Notifications</div>
+    <div class="nav-link" data-page="admin" onclick="navigate('admin');closeMobileNav()" id="admin-nav-link-mobile" style="display:none"><i class="fas fa-shield-halved mr-3 w-5"></i>Admin Panel</div>
+    <div class="mt-auto border-t border-white/5 pt-4">
+      <div class="nav-link" onclick="logout()"><i class="fas fa-right-from-bracket mr-3 w-5 text-danger"></i><span class="text-danger">Logout</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main class="flex-1 p-3 md:p-6 max-w-7xl mx-auto w-full">
+
+<!-- ============ LANDING PAGE ============ -->
+<div id="page-landing" class="page active">
+  <div class="min-h-screen flex flex-col">
+    <!-- Hero -->
+    <section class="flex-1 flex items-center">
+      <div class="max-w-4xl mx-auto text-center py-20">
+        <div class="inline-flex items-center gap-2 glass-sm px-4 py-2 mb-8 slide-up">
+          <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+          <span class="text-sm text-emerald font-medium">2,847 users earning right now</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6 slide-up" style="animation-delay:.1s">
+          Type Faster.<br>
+          <span class="bg-gradient-to-r from-primary via-purple to-emerald bg-clip-text text-transparent">Earn Real Rewards.</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 slide-up" style="animation-delay:.2s">
+          The premium typing platform where every keystroke converts to coins. Improve your speed, compete globally, and withdraw earnings via PayPal, Binance, or USDT.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center slide-up" style="animation-delay:.3s">
+          <button class="btn-primary text-lg px-8 py-4" onclick="showAuth('login')"><i class="fas fa-rocket mr-2"></i>Start Earning</button>
+          <button class="btn-secondary text-lg px-8 py-4" onclick="document.getElementById('features-section').scrollIntoView({behavior:'smooth'})"><i class="fas fa-play mr-2"></i>See How It Works</button>
+        </div>
+        <!-- Floating stat cards -->
+        <div class="grid grid-cols-3 gap-4 mt-16 max-w-lg mx-auto">
+          <div class="glass-sm p-4 float-anim text-center" style="animation-delay:0s">
+            <div class="text-2xl font-bold text-primary">50K+</div>
+            <div class="text-xs text-muted mt-1">Active Users</div>
+          </div>
+          <div class="glass-sm p-4 float-anim text-center" style="animation-delay:1s">
+            <div class="text-2xl font-bold text-emerald">$120K+</div>
+            <div class="text-xs text-muted mt-1">Paid Out</div>
+          </div>
+          <div class="glass-sm p-4 float-anim text-center" style="animation-delay:2s">
+            <div class="text-2xl font-bold text-purple">4.9</div>
+            <div class="text-xs text-muted mt-1">User Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Features -->
+    <section id="features-section" class="py-20">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Why Type2Earn?</h2>
+      <p class="text-muted text-center mb-12 max-w-xl mx-auto">Enterprise-grade platform built for serious typists who want real value from their skills.</p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass p-6 hover:glow-blue transition-all duration-300 group cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-bolt text-primary text-xl"></i></div>
+          <h3 class="font-semibold text-lg mb-2">Real-Time Earnings</h3>
+          <p class="text-sm text-muted">Coins are calculated live based on WPM, accuracy, and difficulty. No waiting, no delays.</p>
+        </div>
+        <div class="glass p-6 hover:glow-emerald transition-all duration-300 group cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-emerald/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-shield-halved text-emerald text-xl"></i></div>
+          <h3 class="font-semibold text-lg mb-2">Anti-Cheat Engine</h3>
+          <p class="text-sm text-muted">Multi-layer fraud detection with device fingerprinting, behavior analysis, and bot prevention.</p>
+        </div>
+        <div class="glass p-6 hover:glow-purple transition-all duration-300 group cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-purple/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-money-bill-transfer text-purple text-xl"></i></div>
+          <h3 class="font-semibold text-lg mb-2">Instant Withdrawals</h3>
+          <p class="text-sm text-muted">Cash out via PayPal, Binance Pay, USDT, Wise, or Payoneer. Minimum $5 withdrawal.</p>
+        </div>
+        <div class="glass p-6 hover:glow-blue transition-all duration-300 group cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-trophy text-primary text-xl"></i></div>
+          <h3 class="font-semibold text-lg mb-2">Global Leaderboards</h3>
+          <p class="text-sm text-muted">Compete daily, weekly, and monthly. Top performers earn bonus coins and exclusive badges.</p>
+        </div>
+        <div class="glass p-6 hover:glow-emerald transition-all duration-300 group cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-emerald/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-user-group text-emerald text-xl"></i></div>
+          <h3 class="font-semibold text-lg mb-2">Referral Network</h3>
+          <p class="text-sm text-muted">Invite friends and earn 10% of their typing rewards. Multi-level commission structure.</p>
+        </div>
+        <div class="glass p-6 hover:glow-purple transition-all duration-300 group cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-purple/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-chart-pie text-purple text-xl"></i></div>
+          <h3 class="font-semibold text-lg mb-2">Analytics Dashboard</h3>
+          <p class="text-sm text-muted">Track your WPM trends, accuracy patterns, earnings history, and improvement over time.</p>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 text-center text-sm text-muted">
+      <p>&copy; 2025 Type2Earn. All rights reserved. | <a href="#" class="hover:text-white transition">Terms</a> | <a href="#" class="hover:text-white transition">Privacy</a> | <a href="#" class="hover:text-white transition">Support</a></p>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ AUTH PAGE ============ -->
+<div id="page-auth" class="page">
+  <div class="min-h-screen flex items-center justify-center py-10">
+    <div class="glass p-8 md:p-10 w-full max-w-md">
+      <div class="text-center mb-8">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-purple flex items-center justify-center font-bold text-xl mx-auto mb-4">T2E</div>
+        <h2 class="text-2xl font-bold" id="auth-title">Welcome Back</h2>
+        <p class="text-sm text-muted mt-1" id="auth-subtitle">Sign in to continue earning</p>
+      </div>
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="space-y-4">
+          <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Email Address</label><input type="email" class="input-field" id="login-email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Password</label><input type="password" class="input-field" id="login-password" placeholder="Enter your password" required autocomplete="current-password"></div>
+          <div class="flex items-center justify-between text-sm">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-primary w-4 h-4" checked><span class="text-muted">Remember me</span></label>
+            <a href="#" class="text-primary hover:underline" onclick="event.preventDefault();showAuth('forgot')">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3.5 text-base"><i class="fas fa-right-to-bracket mr-2"></i>Sign In</button>
+        </div>
+      </form>
+      <!-- Register Form -->
+      <form id="register-form" style="display:none" onsubmit="handleRegister(event)">
+        <div class="space-y-4">
+          <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Full Name</label><input type="text" class="input-field" id="reg-name" placeholder="John Doe" required></div>
+          <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Email Address</label><input type="email" class="input-field" id="reg-email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Password</label><input type="password" class="input-field" id="reg-password" placeholder="Min 8 characters" required minlength="8" autocomplete="new-password"></div>
+          <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Confirm Password</label><input type="password" class="input-field" id="reg-confirm" placeholder="Repeat password" required autocomplete="new-password"></div>
+          <div><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="accent-primary w-4 h-4 mt-0.5" required><span class="text-sm text-muted">I agree to the <a href="#" class="text-primary hover:underline">Terms of Service</a> and <a href="#" class="text-primary hover:underline">Privacy Policy</a></span></label></div>
+          <button type="submit" class="btn-primary w-full py-3.5 text-base"><i class="fas fa-user-plus mr-2"></i>Create Account</button>
+        </div>
+      </form>
+      <!-- Forgot Form -->
+      <form id="forgot-form" style="display:none" onsubmit="handleForgot(event)">
+        <div class="space-y-4">
+          <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Email Address</label><input type="email" class="input-field" id="forgot-email" placeholder="you@example.com" required></div>
+          <button type="submit" class="btn-primary w-full py-3.5 text-base"><i class="fas fa-envelope mr-2"></i>Send Reset Link</button>
+        </div>
+      </form>
+      <!-- Divider -->
+      <div class="flex items-center gap-4 my-6"><div class="flex-1 h-px bg-white/10"></div><span class="text-xs text-muted">OR CONTINUE WITH</span><div class="flex-1 h-px bg-white/10"></div></div>
+      <button class="btn-secondary w-full py-3 flex items-center justify-center gap-3" onclick="handleGoogleLogin()"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google Account</button>
+      <p class="text-center text-sm text-muted mt-6" id="auth-toggle-text">
+        Don't have an account? <a href="#" class="text-primary hover:underline font-medium" onclick="event.preventDefault();showAuth('register')">Sign up free</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD PAGE ============ -->
+<div id="page-dashboard" class="page">
+  <div class="space-y-6">
+    <!-- Welcome -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold">Welcome back, <span id="dash-name">User</span></h1>
+        <p class="text-muted mt-1">Here's your earning overview for today</p>
+      </div>
+      <button class="btn-primary flex items-center gap-2 self-start" onclick="navigate('typing')"><i class="fas fa-keyboard"></i>Start Typing</button>
+    </div>
+    <!-- Stat Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass stat-card blue p-5"><div class="flex items-center justify-between mb-3"><div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center"><i class="fas fa-coins text-primary"></i></div><span class="badge badge-blue">Total</span></div><div class="text-2xl font-bold" id="dash-coins">0</div><div class="text-xs text-muted mt-1">Coins Earned</div></div>
+      <div class="glass stat-card green p-5"><div class="flex items-center justify-between mb-3"><div class="w-10 h-10 rounded-xl bg-emerald/10 flex items-center justify-center"><i class="fas fa-dollar-sign text-emerald"></i></div><span class="badge badge-green">USD</span></div><div class="text-2xl font-bold" id="dash-usd">$0.00</div><div class="text-xs text-muted mt-1">Balance</div></div>
+      <div class="glass stat-card purple p-5"><div class="flex items-center justify-between mb-3"><div class="w-10 h-10 rounded-xl bg-purple/10 flex items-center justify-center"><i class="fas fa-bolt text-purple"></i></div><span class="badge badge-purple">Today</span></div><div class="text-2xl font-bold" id="dash-today">0</div><div class="text-xs text-muted mt-1">Coins Today</div></div>
+      <div class="glass stat-card amber p-5"><div class="flex items-center justify-between mb-3"><div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fas fa-fire text-accent"></i></div><span class="badge badge-amber" id="dash-streak-badge">0 days</span></div><div class="text-2xl font-bold" id="dash-streak">0</div><div class="text-xs text-muted mt-1">Day Streak</div></div>
+    </div>
+    <!-- Charts Row -->
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 glass p-6">
+        <div class="flex items-center justify-between mb-6"><h3 class="font-semibold">Earnings Overview</h3><div class="flex gap-1"><button class="tab-btn active text-xs" onclick="switchChart('week',this)">Week</button><button class="tab-btn text-xs" onclick="switchChart('month',this)">Month</button></div></div>
+        <canvas id="earnings-chart" height="200"></canvas>
+      </div>
+      <div class="glass p-6">
+        <h3 class="font-semibold mb-6">Performance</h3>
+        <div class="space-y-5">
+          <div><div class="flex justify-between text-sm mb-2"><span class="text-muted">Avg WPM</span><span class="font-semibold" id="dash-wpm">0</span></div><div class="progress-bar"><div class="progress-fill bg-gradient-to-r from-primary to-blue-400" id="dash-wpm-bar" style="width:0%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-2"><span class="text-muted">Accuracy</span><span class="font-semibold" id="dash-acc">0%</span></div><div class="progress-bar"><div class="progress-fill bg-gradient-to-r from-emerald to-green-400" id="dash-acc-bar" style="width:0%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-2"><span class="text-muted">Words Typed</span><span class="font-semibold" id="dash-words">0</span></div><div class="progress-bar"><div class="progress-fill bg-gradient-to-r from-purple to-violet-400" id="dash-words-bar" style="width:0%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-2"><span class="text-muted">Sessions</span><span class="font-semibold" id="dash-sessions">0</span></div><div class="progress-bar"><div class="progress-fill bg-gradient-to-r from-accent to-yellow-400" id="dash-sessions-bar" style="width:0%"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Recent Activity & Achievements -->
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="glass p-6">
+        <h3 class="font-semibold mb-4">Recent Activity</h3>
+        <div class="space-y-3" id="dash-activity"><div class="text-sm text-muted text-center py-8">No activity yet. Start typing to earn coins!</div></div>
+      </div>
+      <div class="glass p-6">
+        <h3 class="font-semibold mb-4">Achievement Progress</h3>
+        <div class="space-y-3" id="dash-achievements"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TYPING PAGE ============ -->
+<div id="page-typing" class="page">
+  <div class="space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div><h1 class="text-2xl md:text-3xl font-bold">Type & Earn</h1><p class="text-muted mt-1">Complete typing tasks to earn coins</p></div>
+      <div class="flex items-center gap-3">
+        <select class="input-field w-auto text-sm" id="typing-difficulty" onchange="resetTypingSession()"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+        <select class="input-field w-auto text-sm" id="typing-lang" onchange="resetTypingSession()"><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option></select>
+      </div>
+    </div>
+    <!-- Live Stats Bar -->
+    <div class="glass p-4 flex flex-wrap gap-6 items-center justify-between">
+      <div class="flex flex-wrap gap-6">
+        <div class="text-center"><div class="text-xs text-muted uppercase tracking-wider">WPM</div><div class="text-2xl font-bold font-mono text-primary" id="live-wpm">0</div></div>
+        <div class="text-center"><div class="text-xs text-muted uppercase tracking-wider">Accuracy</div><div class="text-2xl font-bold font-mono text-emerald" id="live-acc">100%</div></div>
+        <div class="text-center"><div class="text-xs text-muted uppercase tracking-wider">Mistakes</div><div class="text-2xl font-bold font-mono text-danger" id="live-mistakes">0</div></div>
+        <div class="text-center"><div class="text-xs text-muted uppercase tracking-wider">Time</div><div class="text-2xl font-bold font-mono" id="live-timer">0:00</div></div>
+        <div class="text-center"><div class="text-xs text-muted uppercase tracking-wider">Coins</div><div class="text-2xl font-bold font-mono text-accent" id="live-coins">0</div></div>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn-secondary text-sm py-2 px-4" onclick="resetTypingSession()"><i class="fas fa-rotate-right mr-1"></i>Reset</button>
+        <button class="btn-primary text-sm py-2 px-4" id="typing-start-btn" onclick="startTyping()"><i class="fas fa-play mr-1"></i>Start</button>
+      </div>
+    </div>
+    <!-- Typing Area -->
+    <div class="glass p-6 md:p-8 glow-blue" id="typing-container">
+      <div class="mb-6 text-center">
+        <div class="inline-flex items-center gap-2 glass-sm px-4 py-2" id="typing-status">
+          <span class="w-2 h-2 rounded-full bg-muted"></span>
+          <span class="text-sm text-muted">Press Start to begin</span>
+        </div>
+      </div>
+      <div class="font-mono leading-relaxed select-none mb-8 p-4 rounded-xl bg-black/20 min-h-[120px]" id="typing-text" tabindex="0" aria-label="Typing area - type the displayed text">
+      </div>
+      <!-- Hidden input for capturing keystrokes -->
+      <input type="text" id="typing-input" class="opacity-0 absolute -z-10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <!-- Keyboard hint -->
+      <div class="flex items-center justify-center gap-2 text-xs text-muted">
+        <i class="fas fa-keyboard"></i>
+        <span>Click the text area or press any key to focus</span>
+      </div>
+    </div>
+    <!-- Anti-cheat indicator -->
+    <div class="flex items-center gap-2 text-xs text-emerald/60">
+      <i class="fas fa-shield-check"></i>
+      <span>Anti-cheat protection active. Fraudulent activity will result in account suspension.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WALLET PAGE ============ -->
+<div id="page-wallet" class="page">
+  <div class="space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div><h1 class="text-2xl md:text-3xl font-bold">Wallet</h1><p class="text-muted mt-1">Manage your coins and withdrawals</p></div>
+      <button class="btn-emerald flex items-center gap-2 self-start" onclick="showWithdrawModal()"><i class="fas fa-arrow-up-from-bracket"></i>Withdraw</button>
+    </div>
+    <!-- Wallet Cards -->
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="glass stat-card blue p-6"><div class="text-sm text-muted mb-2">Total Coins</div><div class="text-3xl font-bold" id="wallet-coins">0</div><div class="text-xs text-muted mt-2">= <span id="wallet-coins-usd">$0.00</span> USD</div></div>
+      <div class="glass stat-card green p-6"><div class="text-sm text-muted mb-2">Available Balance</div><div class="text-3xl font-bold text-emerald" id="wallet-balance">$0.00</div><div class="text-xs text-muted mt-2">Ready to withdraw</div></div>
+      <div class="glass stat-card amber p-6"><div class="text-sm text-muted mb-2">Pending Earnings</div><div class="text-3xl font-bold text-accent" id="wallet-pending">$0.00</div><div class="text-xs text-muted mt-2">Processing coins</div></div>
+    </div>
+    <!-- Conversion Info -->
+    <div class="glass p-4 flex flex-wrap items-center gap-6 text-sm">
+      <div class="flex items-center gap-2"><i class="fas fa-info-circle text-primary"></i><span class="text-muted">Conversion Rate:</span><span class="font-semibold" id="wallet-rate">100 coins = $0.10</span></div>
+      <div class="flex items-center gap-2"><i class="fas fa-arrow-down text-emerald"></i><span class="text-muted">Min Withdrawal:</span><span class="font-semibold" id="wallet-min">$5.00</span></div>
+      <div class="flex items-center gap-2"><i class="fas fa-arrow-up text-accent"></i><span class="text-muted">Daily Limit:</span><span class="font-semibold" id="wallet-max">$50.00</span></div>
+    </div>
+    <!-- Tabs -->
+    <div class="glass p-6">
+      <div class="flex gap-1 mb-6 flex-wrap">
+        <button class="tab-btn active" onclick="switchWalletTab('transactions',this)">Transactions</button>
+        <button class="tab-btn" onclick="switchWalletTab('withdrawals',this)">Withdrawals</button>
+        <button class="tab-btn" onclick="switchWalletTab('rewards',this)">Rewards</button>
+      </div>
+      <div id="wallet-tab-content">
+        <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-muted border-b border-white/5"><th class="pb-3 font-medium">Description</th><th class="pb-3 font-medium">Coins</th><th class="pb-3 font-medium">Status</th><th class="pb-3 font-medium">Date</th></tr></thead><tbody id="wallet-transactions"><tr><td colspan="4" class="text-center py-8 text-muted">No transactions yet</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LEADERBOARD PAGE ============ -->
+<div id="page-leaderboard" class="page">
+  <div class="space-y-6">
+    <div><h1 class="text-2xl md:text-3xl font-bold">Leaderboard</h1><p class="text-muted mt-1">Compete with the best typists worldwide</p></div>
+    <div class="flex gap-1 flex-wrap">
+      <button class="tab-btn active" onclick="switchLeaderboard('daily',this)">Daily</button>
+      <button class="tab-btn" onclick="switchLeaderboard('weekly',this)">Weekly</button>
+      <button class="tab-btn" onclick="switchLeaderboard('monthly',this)">Monthly</button>
+      <button class="tab-btn" onclick="switchLeaderboard('alltime',this)">All Time</button>
+    </div>
+    <!-- Top 3 -->
+    <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto text-center" id="leaderboard-podium"></div>
+    <!-- Full List -->
+    <div class="glass p-6">
+      <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-muted border-b border-white/5"><th class="pb-3 font-medium w-12">Rank</th><th class="pb-3 font-medium">User</th><th class="pb-3 font-medium">WPM</th><th class="pb-3 font-medium">Accuracy</th><th class="pb-3 font-medium">Coins</th></tr></thead><tbody id="leaderboard-table"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ACHIEVEMENTS PAGE ============ -->
+<div id="page-achievements" class="page">
+  <div class="space-y-6">
+    <div><h1 class="text-2xl md:text-3xl font-bold">Achievements</h1><p class="text-muted mt-1">Unlock badges and earn bonus coins</p></div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="achievements-grid"></div>
+  </div>
+</div>
+
+<!-- ============ REFERRALS PAGE ============ -->
+<div id="page-referrals" class="page">
+  <div class="space-y-6">
+    <div><h1 class="text-2xl md:text-3xl font-bold">Referral Program</h1><p class="text-muted mt-1">Earn 10% of your referrals' typing rewards</p></div>
+    <!-- Referral Code -->
+    <div class="glass p-6 glow-purple">
+      <h3 class="font-semibold mb-4">Your Referral Link</h3>
+      <div class="flex gap-2">
+        <input type="text" class="input-field flex-1 font-mono text-sm" id="referral-link" readonly>
+        <button class="btn-primary py-3 px-5" onclick="copyReferralLink()"><i class="fas fa-copy"></i></button>
+      </div>
+      <p class="text-xs text-muted mt-2">Referral Code: <span class="font-mono text-primary" id="referral-code">-</span></p>
+    </div>
+    <!-- Referral Stats -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass stat-card blue p-5"><div class="text-xs text-muted mb-1">Total Referrals</div><div class="text-2xl font-bold" id="ref-total">0</div></div>
+      <div class="glass stat-card green p-5"><div class="text-xs text-muted mb-1">Active Referrals</div><div class="text-2xl font-bold text-emerald" id="ref-active">0</div></div>
+      <div class="glass stat-card purple p-5"><div class="text-xs text-muted mb-1">Referral Earnings</div><div class="text-2xl font-bold text-purple" id="ref-earnings">0</div></div>
+      <div class="glass stat-card amber p-5"><div class="text-xs text-muted mb-1">Conversion Rate</div><div class="text-2xl font-bold text-accent" id="ref-rate">0%</div></div>
+    </div>
+    <!-- Referral List -->
+    <div class="glass p-6">
+      <h3 class="font-semibold mb-4">Referred Users</h3>
+      <div id="referral-list" class="space-y-3"><div class="text-sm text-muted text-center py-8">No referrals yet. Share your link to start earning!</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NOTIFICATIONS PAGE ============ -->
+<div id="page-notifications" class="page">
+  <div class="space-y-6">
+    <div class="flex items-center justify-between"><div><h1 class="text-2xl md:text-3xl font-bold">Notifications</h1><p class="text-muted mt-1">Stay updated on your earnings and activities</p></div><button class="btn-secondary text-sm py-2 px-4" onclick="markAllRead()"><i class="fas fa-check-double mr-1"></i>Mark all read</button></div>
+    <div class="space-y-3" id="notifications-list"><div class="text-sm text-muted text-center py-12">No notifications</div></div>
+  </div>
+</div>
+
+<!-- ============ ADMIN PAGE ============ -->
+<div id="page-admin" class="page">
+  <div class="space-y-6">
+    <div><h1 class="text-2xl md:text-3xl font-bold"><i class="fas fa-shield-halved text-primary mr-2"></i>Admin Panel</h1><p class="text-muted mt-1">System management and configuration</p></div>
+    <!-- Admin Stats -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass stat-card blue p-5"><div class="text-xs text-muted mb-1">Total Users</div><div class="text-2xl font-bold" id="admin-users">0</div></div>
+      <div class="glass stat-card green p-5"><div class="text-xs text-muted mb-1">Total Coins Minted</div><div class="text-2xl font-bold text-emerald" id="admin-coins">0</div></div>
+      <div class="glass stat-card purple p-5"><div class="text-xs text-muted mb-1">Pending Withdrawals</div><div class="text-2xl font-bold text-purple" id="admin-pending">0</div></div>
+      <div class="glass stat-card amber p-5"><div class="text-xs text-muted mb-1">Fraud Alerts</div><div class="text-2xl font-bold text-accent" id="admin-fraud">0</div></div>
+    </div>
+    <!-- Admin Tabs -->
+    <div class="flex gap-1 flex-wrap">
+      <button class="tab-btn active" onclick="switchAdminTab('users',this)">Users</button>
+      <button class="tab-btn" onclick="switchAdminTab('withdrawals',this)">Withdrawals</button>
+      <button class="tab-btn" onclick="switchAdminTab('settings',this)">Settings</button>
+      <button class="tab-btn" onclick="switchAdminTab('fraud',this)">Fraud</button>
+      <button class="tab-btn" onclick="switchAdminTab('content',this)">Content</button>
+    </div>
+    <div class="glass p-6" id="admin-tab-content"></div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+/* ============================================================
+   Type2Earn – Complete Frontend Application
+   Local Storage as Database | All Systems Wired Up
+   ============================================================ */
+
+// ==================== CONSTANTS ====================
+const COIN_RATE = 100; // coins per $0.10
+const MIN_WITHDRAW = 5;
+const MAX_WITHDRAW_DAILY = 50;
+const REFERRAL_BONUS_PCT = 0.10;
+const ANTI_CHEAT_THRESHOLD = 180; // max realistic WPM
+
+const ACHIEVEMENTS = [
+  {id:'first_task',name:'First Steps',desc:'Complete your first typing task',icon:'fa-flag',color:'primary',coins:50,check:u=>u.totalSessions>=1},
+  {id:'wpm_50',name:'Speed Demon',desc:'Reach 50 WPM in a session',icon:'fa-gauge-high',color:'emerald',coins:100,check:u=>u.bestWpm>=50},
+  {id:'wpm_80',name:'Lightning Fingers',desc:'Reach 80 WPM in a session',icon:'fa-bolt',color:'accent',coins:200,check:u=>u.bestWpm>=80},
+  {id:'acc_95',name:'Precision Typist',desc:'Achieve 95% accuracy',icon:'fa-crosshairs',color:'purple',coins:100,check:u=>u.bestAccuracy>=95},
+  {id:'acc_99',name:'Perfectionist',desc:'Achieve 99% accuracy',icon:'fa-bullseye',color:'emerald',coins:250,check:u=>u.bestAccuracy>=99},
+  {id:'words_1k',name:'Word Smith',desc:'Type 1,000 words total',icon:'fa-font',color:'primary',coins:150,check:u=>u.totalWords>=1000},
+  {id:'words_10k',name:'Novelist',desc:'Type 10,000 words total',icon:'fa-book',color:'purple',coins:500,check:u=>u.totalWords>=10000},
+  {id:'streak_7',name:'Week Warrior',desc:'7 day typing streak',icon:'fa-fire',color:'accent',coins:200,check:u=>u.streak>=7},
+  {id:'streak_30',name:'Monthly Master',desc:'30 day typing streak',icon:'fa-calendar-check',color:'danger',coins:1000,check:u=>u.streak>=30},
+  {id:'coins_1k',name:'Coin Collector',desc:'Earn 1,000 coins',icon:'fa-coins',color:'accent',coins:100,check:u=>u.totalCoins>=1000},
+  {id:'coins_10k',name:'Coin Tycoon',desc:'Earn 10,000 coins',icon:'fa-vault',color:'emerald',coins:500,check:u=>u.totalCoins>=10000},
+  {id:'ref_10',name:'Networker',desc:'Refer 10 users',icon:'fa-users',color:'primary',coins:300,check:u=>u.referralCount>=10},
+];
+
+const TYPING_TEXTS = {
+  en:{
+    easy:["The sun sets over the hills, painting the sky in shades of orange and pink. Birds fly home to their nests as the day comes to a peaceful end. A gentle breeze carries the scent of wildflowers through the valley below.","She opened the old book carefully, its pages yellowed with age. Each chapter told a story of adventure and discovery, taking her to places she had only dreamed about. The words seemed to dance across the page.","Coffee is more than just a drink. It is a ritual that starts the day, a warm embrace in a cold morning, and a companion during late night study sessions. The aroma alone can transform a room."],
+    medium:["Software engineering is both an art and a science. Writing clean, maintainable code requires discipline, creativity, and a deep understanding of the problem domain. The best engineers not only solve problems but prevent them from occurring in the first place through thoughtful architecture and comprehensive testing strategies.","The global economy is undergoing a fundamental transformation driven by digital technologies. Artificial intelligence, blockchain, and cloud computing are reshaping industries from finance to healthcare, creating new opportunities while rendering traditional business models obsolete. Organizations that fail to adapt risk being left behind in this rapidly evolving landscape.","Quantum computing represents a paradigm shift in computational capability. Unlike classical computers that process information in binary, quantum machines leverage superposition and entanglement to solve problems that would take traditional computers millions of years. This technology promises breakthroughs in cryptography, drug discovery, and climate modeling."],
+    hard:["The implementation of distributed consensus algorithms in Byzantine fault-tolerant systems requires careful consideration of network partitioning, message ordering, and state machine replication. Practical Byzantine Fault Tolerance achieves consensus through a three-phase protocol involving pre-prepare, prepare, and commit messages, ensuring liveness and safety under asynchronous network conditions with up to one-third faulty nodes.","Neuroplasticity research has demonstrated that the human brain maintains remarkable adaptability throughout the lifespan, contrary to earlier assumptions of fixed neural architecture post-adolescence. Long-term potentiation and depression mechanisms at synaptic junctions facilitate experience-dependent structural and functional reorganization, with implications for rehabilitation following cerebrovascular accidents, traumatic brain injuries, and neurodegenerative pathologies.","Cryptographic hash functions serve as the cornerstone of modern information security protocols, providing deterministic, fixed-length output from arbitrary-length input while satisfying collision resistance, preimage resistance, and second preimage resistance properties. The construction of Merkle trees from cryptographic hashes enables efficient verification of data integrity in distributed systems, content-addressed storage architectures, and blockchain consensus mechanisms."]
+  },
+  es:{easy:["El sol brilla intensamente en el cielo azul mientras las olas rompen suavemente contra la costa. Los pescadores preparan sus redes para la jornada matutina, esperando una buena captura que lleven al mercado del pueblo.","La música llena la sala con melodías que transportan a otro tiempo y lugar. Cada nota resuena en las paredes de piedra antigua, creando una atmósfera mágica que hipnotiza a todos los presentes en la plaza."],medium:["La inteligencia artificial está transformando radicalmente la manera en que interactuamos con la tecnología. Los sistemas de aprendizaje profundo pueden ahora procesar lenguaje natural, reconocer imágenes con precisión sobrehumana y generar contenido creativo que desafía nuestra comprensión de lo que significa ser humano."],hard:["La termodinámica cuántica explora las fronteras donde la mecánica cuántica y la termodinámica clásica convergen, estudiando fenómenos como la fluctuación cuántica del trabajo, las máquinas térmicas cuánticas y la erodicción de la información termodinámica en sistemas de pocos cuerpos sometidos a dinamica unitaria controlada."]},
+  fr:{easy:["Le matin se lève doucement sur la ville endormie. Les rayons du soleil traversent les nuages et illuminent les rues pavées. Les premiers commerçants ouvrent leurs boutiques, préparant la ville pour une nouvelle journée pleine de promesses."],medium:["L'évolution du développement web au cours de la dernière décennie a été marquée par l'émergence des applications à page unique et des architectures basées sur les composants. Les frameworks modernes ont révolutionné la manière dont nous concevons et construisons des interfaces utilisateur interactives."],hard:["La théorie des cordes propose un cadre théorique unifiant la mécanique quantique et la relativité générale en postulant que les particules fondamentales ne sont pas des points mais des objets unidimensionnels vibrant à des fréquences spécifiques. Cette approche nécessite dix dimensions spatiales pour sa cohérence mathématique."]},
+  de:{easy:["Der Herbst hat die Wälder in ein goldenes Licht getaucht. Die Blätter fallen leise zu Boden und bilden einen bunten Teppich. Kinder sammeln Kastanien und Eicheln, während die Krähen durch den kühlen Nachmittagswind fliegen."],medium:["Die digitale Transformation verändert nicht nur die Wirtschaft, sondern auch die Art und Weise wie wir lernen, kommunizieren und zusammenarbeiten. Unternehmen müssen agile Methoden und innovative Technologien integrieren, um in einem zunehmend kompetitiven globalen Markt zu bestehen."],hard:["Die Quantenfeldtheorie beschreibt Elementarteilchen als Anregungen fundamentaler Felder, die den gesamten Raumzeit-Kontinuum durchdringen. Die Renormierung dieser Felder ermöglicht die Berechnung physikalisch messbarer Größen trotz auftretender Divergenzen in den Störungsreihen der Perturbationstheorie."]}
+};
+
+const FAKE_USERS = [
+  {name:'Sarah Chen',wpm:98,accuracy:98.5,coins:45230},
+  {name:'Marcus Johnson',wpm:92,accuracy:97.2,coins:38900},
+  {name:'Aiko Tanaka',wpm:89,accuracy:99.1,coins:35600},
+  {name:'Elena Petrov',wpm:85,accuracy:96.8,coins:32100},
+  {name:'Raj Patel',wpm:82,accuracy:97.5,coins:29800},
+  {name:'Lena Müller',wpm:79,accuracy:95.3,coins:26500},
+  {name:'Carlos Rivera',wpm:76,accuracy:98.0,coins:24200},
+  {name:'Fatima Al-Rashid',wpm:74,accuracy:96.1,coins:22100},
+  {name:'James O\'Brien',wpm:71,accuracy:94.7,coins:19800},
+  {name:'Yuki Sato',wpm:68,accuracy:97.8,coins:17500},
+  {name:'Nina Kowalski',wpm:65,accuracy:95.5,coins:15200},
+  {name:'David Kim',wpm:62,accuracy:93.2,coins:13100},
+];
+
+// ==================== STATE ====================
+let state = {
+  currentPage:'landing',
+  user:null,
+  typing:{text:'',charIndex:0,mistakes:0,correctChars:0,totalChars:0,startTime:null,timerInterval:null,isActive:false,isFinished:false,earnedCoins:0,suspicionScore:0,keyTimes:[]},
+  chartInstance:null
+};
+
+// ==================== UTILITY FUNCTIONS ====================
+function $(id){return document.getElementById(id)}
+function qs(sel){return document.querySelector(sel)}
+function qsa(sel){return document.querySelectorAll(sel)}
+function sanitize(str){const d=document.createElement('div');d.textContent=str;return d.innerHTML}
+function formatNum(n){return new Intl.NumberFormat().format(n)}
+function formatUSD(n){return '$'+n.toFixed(2)}
+function genId(){return Date.now().toString(36)+Math.random().toString(36).substr(2,9)}
+function genReferralCode(){return Math.random().toString(36).substr(2,8).toUpperCase()}
+function timeAgo(ts){const s=Math.floor((Date.now()-ts)/1000);if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'}
+function todayStr(){return new Date().toISOString().split('T')[0]}
+function hashPassword(pw){let h=0;for(let i=0;i<pw.length;i++){h=((h<<5)-h)+pw.charCodeAt(i);h|=0}return 'hashed_'+Math.abs(h).toString(36)}
+
+// ==================== LOCAL STORAGE DB ====================
+const DB={
+  get(key){try{return JSON.parse(localStorage.getItem('t2e_'+key))}catch(e){return null}},
+  set(key,val){localStorage.setItem('t2e_'+key,JSON.stringify(val))},
+  getUsers(){return this.get('users')||[]},
+  setUsers(u){this.set('users',u)},
+  getUser(id){return this.getUsers().find(u=>u.id===id)||null},
+  updateUser(id,updates){const users=this.getUsers();const i=users.findIndex(u=>u.id===id);if(i>=0){Object.assign(users[i],updates);this.setUsers(users);return users[i]}return null},
+  getWithdrawals(){return this.get('withdrawals')||[]},
+  addWithdrawal(w){const ws=this.getWithdrawals();ws.unshift(w);this.set('withdrawals',ws)},
+  updateWithdrawal(id,updates){const ws=this.getWithdrawals();const i=ws.findIndex(w=>w.id===id);if(i>=0){Object.assign(ws[i],updates);this.set('withdrawals',ws)}},
+  getSettings(){return this.get('settings')||{coinRate:COIN_RATE,minWithdraw:MIN_WITHDRAW,maxWithdrawDaily:MAX_WITHDRAW_DAILY,referralBonus:REFERRAL_BONUS_PCT,dailyCoinLimit:5000,autoApprove:false,siteName:'Type2Earn'}},
+  setSettings(s){this.set('settings',s)},
+  getSessions(){return this.get('sessions')||[]},
+  addSession(s){const ss=this.getSessions();ss.unshift(s);this.set('sessions',ss)},
+  getFraudReports(){return this.get('fraud')||[]},
+  addFraudReport(r){const fs=this.getFraudReports();fs.unshift(r);this.set('fraud',fs)},
+  getActivities(){return this.get('activities')||[]},
+  addActivity(a){const as=this.getActivities();as.unshift(a);this.set('activities',as)},
+  getNotifications(){return this.get('notifications')||[]},
+  addNotification(n){const ns=this.getNotifications();ns.unshift(n);this.set('notifications',ns)},
+  markNotificationsRead(){const ns=this.getNotifications().map(n=>({...n,read:true}));this.set('notifications',ns)}
+};
+
+// ==================== TOAST SYSTEM ====================
+function showToast(msg,type='info'){
+  const t=document.createElement('div');
+  t.className=`toast toast-${type}`;
+  t.innerHTML=`<i class="fas fa-${type==='success'?'check-circle':type==='error'?'exclamation-circle':'info-circle'} mr-2"></i>${msg}`;
+  $('toast-container').appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400)},3500);
+}
+
+// ==================== MODAL SYSTEM ====================
+function showModal(html){$('modal-body').innerHTML=html;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+
+// ==================== PARTICLES ====================
+function initParticles(){
+  const canvas=$('particles-canvas'),ctx=canvas.getContext('2d');
+  let w,h,particles=[];
+  function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<60;i++){
+    particles.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,r:Math.random()*2+0.5,a:Math.random()*0.3+0.05,color:['#2563EB','#10B981','#8B5CF6'][Math.floor(Math.random()*3)]});
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,Math.max(0.1,p.r),0,Math.PI*2);
+      ctx.fillStyle=p.color;ctx.globalAlpha=p.a;ctx.fill();
+    });
+    // Draw connections
+    ctx.globalAlpha=0.03;ctx.strokeStyle='#2563EB';ctx.lineWidth=0.5;
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<150){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke()}
+      }
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ==================== NAVIGATION ====================
+function navigate(page){
+  // Check auth for protected pages
+  const protectedPages=['dashboard','typing','wallet','leaderboard','achievements','referrals','notifications','admin'];
+  if(protectedPages.includes(page)&&!state.user){showAuth('login');return}
+  if(page==='admin'&&state.user&&state.user.role!=='admin'){showToast('Access denied','error');return}
+
+  // Hide all pages
+  qsa('.page').forEach(p=>{p.classList.remove('active')});
+
+  // Show target page
+  const target=$('page-'+page);
+  if(target){
+    // Small delay for transition
+    setTimeout(()=>{target.classList.add('active')},30);
+  }
+
+  // Update nav links
+  qsa('.nav-link').forEach(l=>{l.classList.toggle('active',l.dataset.page===page)});
+
+  state.currentPage=page;
+
+  // Page-specific init
+  if(page==='dashboard')initDashboard();
+  if(page==='typing')initTypingPage();
+  if(page==='wallet')initWallet();
+  if(page==='leaderboard')initLeaderboard();
+  if(page==='achievements')initAchievements();
+  if(page==='referrals')initReferrals();
+  if(page==='notifications')initNotifications();
+  if(page==='admin')initAdmin();
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ==================== AUTH SYSTEM ====================
+function showAuth(mode){
+  navigate('auth');
+  const loginF=$('login-form'),regF=$('register-form'),forgotF=$('forgot-form');
+  const title=$('auth-title'),sub=$('auth-subtitle'),toggle=$('auth-toggle-text');
+  loginF.style.display='none';regF.style.display='none';forgotF.style.display='none';
+  if(mode==='login'){
+    loginF.style.display='block';title.textContent='Welcome Back';sub.textContent='Sign in to continue earning';
+    toggle.innerHTML='Don\'t have an account? <a href="#" class="text-primary hover:underline font-medium" onclick="event.preventDefault();showAuth(\'register\')">Sign up free</a>';
+  }else if(mode==='register'){
+    regF.style.display='block';title.textContent='Create Account';sub.textContent='Start your earning journey today';
+    toggle.innerHTML='Already have an account? <a href="#" class="text-primary hover:underline font-medium" onclick="event.preventDefault();showAuth(\'login\')">Sign in</a>';
+  }else{
+    forgotF.style.display='block';title.textContent='Reset Password';sub.textContent='We\'ll send you a reset link';
+    toggle.innerHTML='Remember your password? <a href="#" class="text-primary hover:underline font-medium" onclick="event.preventDefault();showAuth(\'login\')">Sign in</a>';
+  }
+}
+
+function handleLogin(e){
+  e.preventDefault();
+  const email=$('login-email').value.trim().toLowerCase();
+  const pw=$('login-password').value;
+  if(!email||!pw){showToast('Please fill in all fields','error');return}
+  const users=DB.getUsers();
+  const user=users.find(u=>u.email===email);
+  if(!user){showToast('No account found with this email','error');return}
+  if(user.password!==hashPassword(pw)){showToast('Incorrect password','error');return}
+  if(user.banned){showToast('This account has been suspended','error');return}
+  // Session
+  state.user=user;
+  DB.set('session',{userId:user.id,token:genId(),device:navigator.userAgent,loginTime:Date.now()});
+  // Daily login bonus
+  checkDailyBonus(user);
+  $('main-nav').style.display='flex';
+  if(user.role==='admin'){$('admin-nav-link').style.display='flex';$('admin-nav-link-mobile').style.display='flex'}
+  $('nav-avatar').textContent=user.name.charAt(0).toUpperCase();
+  $('nav-username').textContent=user.name.split(' ')[0];
+  showToast('Welcome back, '+user.name.split(' ')[0]+'!','success');
+  navigate('dashboard');
+}
+
+function handleRegister(e){
+  e.preventDefault();
+  const name=$('reg-name').value.trim();
+  const email=$('reg-email').value.trim().toLowerCase();
+  const pw=$('reg-password').value;
+  const confirm=$('reg-confirm').value;
+  if(!name||!email||!pw||!confirm){showToast('Please fill in all fields','error');return}
+  if(pw.length<8){showToast('Password must be at least 8 characters','error');return}
+  if(pw!==confirm){showToast('Passwords do not match','error');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Invalid email format','error');return}
+  const users=DB.getUsers();
+  if(users.find(u=>u.email===email)){showToast('An account with this email already exists','error');return}
+  const newUser={
+    id:genId(),name,email,password:hashPassword(pw),
+    role:'user',banned:false,
+    totalCoins:50,availableBalance:50/COIN_RATE*0.10,pendingCoins:0,
+    totalWords:0,totalSessions:0,bestWpm:0,bestAccuracy:0,
+    streak:0,lastActiveDate:null,todayCoins:0,todayWords:0,
+    referralCode:genReferralCode(),referredBy:null,referralCount:0,referralEarnings:0,
+    unlockedAchievements:[],createdAt:Date.now(),
+    dailyBonusClaimed:null,weeklyBonusClaimed:null,monthlyBonusClaimed:null
+  };
+  users.push(newUser);
+  DB.setUsers(users);
+  DB.addActivity({userId:newUser.id,type:'signup',desc:'Account created',coins:50,time:Date.now()});
+  DB.addNotification({userId:newUser.id,type:'welcome',title:'Welcome to Type2Earn!',desc:'You received 50 bonus coins. Start typing to earn more!',time:Date.now(),read:false});
+  showToast('Account created! You received 50 bonus coins.','success');
+  state.user=newUser;
+  DB.set('session',{userId:newUser.id,token:genId(),device:navigator.userAgent,loginTime:Date.now()});
+  $('main-nav').style.display='flex';
+  $('nav-avatar').textContent=newUser.name.charAt(0).toUpperCase();
+  $('nav-username').textContent=newUser.name.split(' ')[0];
+  navigate('dashboard');
+}
+
+function handleForgot(e){
+  e.preventDefault();
+  const email=$('forgot-email').value.trim().toLowerCase();
+  if(!email){showToast('Please enter your email','error');return}
+  showToast('If an account exists with this email, a reset link has been sent.','info');
+  setTimeout(()=>showAuth('login'),1500);
+}
+
+function handleGoogleLogin(){
+  // Simulate Google OAuth
+  const fakeEmail='user'+Math.floor(Math.random()*9999)+'@gmail.com';
+  const fakeName='Google User';
+  let users=DB.getUsers();
+  let user=users.find(u=>u.email===fakeEmail);
+  if(!user){
+    user={id:genId(),name:fakeName,email:fakeEmail,password:hashPassword('google_oauth_'+Date.now()),role:'user',banned:false,totalCoins:50,availableBalance:50/COIN_RATE*0.10,pendingCoins:0,totalWords:0,totalSessions:0,bestWpm:0,bestAccuracy:0,streak:0,lastActiveDate:null,todayCoins:0,todayWords:0,referralCode:genReferralCode(),referredBy:null,referralCount:0,referralEarnings:0,unlockedAchievements:[],createdAt:Date.now(),dailyBonusClaimed:null,weeklyBonusClaimed:null,monthlyBonusClaimed:null};
+    users.push(user);DB.setUsers(users);
+  }
+  if(user.banned){showToast('This account has been suspended','error');return}
+  state.user=user;
+  DB.set('session',{userId:user.id,token:genId(),device:navigator.userAgent,loginTime:Date.now()});
+  checkDailyBonus(user);
+  $('main-nav').style.display='flex';
+  $('nav-avatar').textContent=user.name.charAt(0).toUpperCase();
+  $('nav-username').textContent=user.name.split(' ')[0];
+  showToast('Signed in with Google!','success');
+  navigate('dashboard');
+}
+
+function checkDailyBonus(user){
+  const today=todayStr();
+  if(user.dailyBonusClaimed!==today){
+    const bonus=10;
+    DB.updateUser(user.id,{dailyBonusClaimed:today,totalCoins:user.totalCoins+bonus,availableBalance:user.availableBalance+bonus/COIN_RATE*0.10,todayCoins:(user.todayCoins||0)+bonus});
+    DB.addActivity({userId:user.id,type:'bonus',desc:'Daily login bonus: +'+bonus+' coins',coins:bonus,time:Date.now()});
+    DB.addNotification({userId:user.id,type:'bonus',title:'Daily Bonus!',desc:'You received '+bonus+' coins for logging in today.',time:Date.now(),read:false});
+    showToast('Daily login bonus: +'+bonus+' coins!','success');
+    state.user.totalCoins+=bonus;
+  }
+  // Streak check
+  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+  const yStr=yesterday.toISOString().split('T')[0];
+  if(user.lastActiveDate===yStr){
+    DB.updateUser(user.id,{streak:(user.streak||0)+1,lastActiveDate:today});
+    state.user.streak=(state.user.streak||0)+1;
+  }else if(user.lastActiveDate!==today){
+    DB.updateUser(user.id,{streak:1,lastActiveDate:today});
+    state.user.streak=1;
+  }
+}
+
+function logout(){
+  state.user=null;
+  localStorage.removeItem('t2e_session');
+  $('main-nav').style.display='none';
+  $('admin-nav-link').style.display='none';
+  $('admin-nav-link-mobile').style.display='none';
+  navigate('landing');
+  showToast('Logged out successfully','info');
+}
+
+function showProfileMenu(){
+  showModal(`
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-emerald flex items-center justify-center text-xl font-bold">${state.user.name.charAt(0).toUpperCase()}</div>
+      <div><div class="font-semibold text-lg">${sanitize(state.user.name)}</div><div class="text-sm text-muted">${sanitize(state.user.email)}</div><div class="text-xs text-primary mt-1">${state.user.role==='admin'?'Administrator':'Member'} since ${new Date(state.user.createdAt).toLocaleDateString()}</div></div>
+    </div>
+    <div class="space-y-2">
+      <button class="btn-secondary w-full text-left py-3" onclick="closeModal()"><i class="fas fa-user mr-3 w-5"></i>Profile Settings</button>
+      <button class="btn-secondary w-full text-left py-3" onclick="closeModal();navigate('wallet')"><i class="fas fa-wallet mr-3 w-5"></i>My Wallet</button>
+      <button class="btn-secondary w-full text-left py-3" onclick="closeModal();navigate('notifications')"><i class="fas fa-bell mr-3 w-5"></i>Notifications</button>
+      <div class="border-t border-white/5 my-2"></div>
+      <button class="btn-danger w-full py-3" onclick="closeModal();logout()"><i class="fas fa-right-from-bracket mr-3 w-5"></i>Logout</button>
+    </div>
+  `);
+}
+
+// Mobile nav
+ $('mobile-menu-btn').addEventListener('click',()=>{$('mobile-nav').style.display='block'});
+function closeMobileNav(){$('mobile-nav').style.display='none'}
+
+// ==================== DASHBOARD ====================
+function initDashboard(){
+  if(!state.user)return;
+  const u=state.user;
+  $('dash-name').textContent=u.name.split(' ')[0];
+  animateCounter($('dash-coins'),u.totalCoins);
+  $('dash-usd').textContent=formatUSD(u.availableBalance);
+  $('dash-today').textContent=formatNum(u.todayCoins||0);
+  $('dash-streak').textContent=u.streak||0;
+  $('dash-streak-badge').textContent=(u.streak||0)+' days';
+  $('dash-wpm').textContent=u.bestWpm||0;
+  $('dash-acc').textContent=(u.bestAccuracy||0)+'%';
+  $('dash-words').textContent=formatNum(u.totalWords||0);
+  $('dash-sessions').textContent=u.totalSessions||0;
+  // Progress bars
+  $('dash-wpm-bar').style.width=Math.min(100,(u.bestWpm||0)/100*100)+'%';
+  $('dash-acc-bar').style.width=(u.bestAccuracy||0)+'%';
+  $('dash-words-bar').style.width=Math.min(100,(u.totalWords||0)/10000*100)+'%';
+  $('dash-sessions-bar').style.width=Math.min(100,(u.totalSessions||0)/100*100)+'%';
+  // Chart
+  drawEarningsChart('week');
+  // Activity
+  renderDashActivity();
+  // Achievement progress
+  renderDashAchievements();
+  // Update notification badge
+  updateNotifBadge();
+}
+
+function animateCounter(el,target){
+  let current=0;const step=Math.max(1,Math.ceil(target/40));
+  const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer)}el.textContent=formatNum(current)},30);
+}
+
+function drawEarningsChart(period){
+  const canvas=$('earnings-chart');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.parentElement.clientWidth-48;
+  canvas.height=200;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const days=period==='week'?7:30;
+  const labels=[];const data=[];
+  for(let i=days-1;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    labels.push(d.toLocaleDateString('en',{month:'short',day:'numeric'}));
+    data.push(Math.floor(Math.random()*200)+20);
+  }
+  const maxVal=Math.max(...data,1);
+  const padding={top:20,right:20,bottom:40,left:50};
+  const chartW=canvas.width-padding.left-padding.right;
+  const chartH=canvas.height-padding.top-padding.bottom;
+  const stepX=chartW/(labels.length-1);
+  // Grid
+  ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=padding.top+chartH/4*i;
+    ctx.beginPath();ctx.moveTo(padding.left,y);ctx.lineTo(canvas.width-padding.right,y);ctx.stroke();
+    ctx.fillStyle='#6B7280';ctx.font='11px Space Grotesk';ctx.textAlign='right';
+    ctx.fillText(Math.round(maxVal-maxVal/4*i),padding.left-10,y+4);
+  }
+  // Labels
+  ctx.fillStyle='#6B7280';ctx.font='11px Space Grotesk';ctx.textAlign='center';
+  const skipLabels=period==='month'?5:1;
+  labels.forEach((l,i)=>{if(i%skipLabels===0)ctx.fillText(l,padding.left+i*stepX,canvas.height-10)});
+  // Line
+  const gradient=ctx.createLinearGradient(0,padding.top,0,padding.top+chartH);
+  gradient.addColorStop(0,'rgba(37,99,235,0.3)');gradient.addColorStop(1,'rgba(37,99,235,0)');
+  ctx.beginPath();
+  data.forEach((v,i)=>{
+    const x=padding.left+i*stepX;
+    const y=padding.top+chartH-(v/maxVal)*chartH;
+    if(i===0)ctx.moveTo(x,y);else{
+      const px=padding.left+(i-1)*stepX;
+      const py=padding.top+chartH-(data[i-1]/maxVal)*chartH;
+      const cx=(px+x)/2;ctx.bezierCurveTo(cx,py,cx,y,x,y);
+    }
+  });
+  ctx.strokeStyle='#2563EB';ctx.lineWidth=2.5;ctx.stroke();
+  // Fill
+  ctx.lineTo(padding.left+(data.length-1)*stepX,padding.top+chartH);
+  ctx.lineTo(padding.left,padding.top+chartH);ctx.closePath();
+  ctx.fillStyle=gradient;ctx.fill();
+  // Dots
+  data.forEach((v,i)=>{
+    const x=padding.left+i*stepX;
+    const y=padding.top+chartH-(v/maxVal)*chartH;
+    ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#2563EB';ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,1.5,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  });
+}
+
+function switchChart(period,btn){
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  drawEarningsChart(period);
+}
+
+function renderDashActivity(){
+  const acts=DB.getActivities().filter(a=>a.userId===state.user.id).slice(0,6);
+  if(!acts.length){$('dash-activity').innerHTML='<div class="text-sm text-muted text-center py-8">No activity yet. Start typing to earn coins!</div>';return}
+  $('dash-activity').innerHTML=acts.map(a=>`
+    <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/[0.02] transition">
+      <div class="w-9 h-9 rounded-lg flex items-center justify-center text-sm ${a.type==='typing'?'bg-primary/10 text-primary':a.type==='bonus'?'bg-emerald/10 text-emerald':a.type==='withdrawal'?'bg-purple/10 text-purple':a.type==='achievement'?'bg-accent/10 text-accent':'bg-white/5 text-muted'}">
+        <i class="fas fa-${a.type==='typing'?'keyboard':a.type==='bonus'?'gift':a.type==='withdrawal'?'arrow-up-from-bracket':a.type==='achievement'?'medal':'circle-info'}"></i>
+      </div>
+      <div class="flex-1 min-w-0"><div class="text-sm font-medium truncate">${sanitize(a.desc)}</div><div class="text-xs text-muted">${timeAgo(a.time)}</div></div>
+      ${a.coins?`<div class="text-sm font-semibold text-emerald">+${a.coins}</div>`:''}
+    </div>
+  `).join('');
+}
+
+function renderDashAchievements(){
+  const u=state.user;
+  const unlocked=u.unlockedAchievements||[];
+  const next=ACHIEVEMENTS.filter(a=>!unlocked.includes(a.id)).slice(0,3);
+  if(!next.length){$('dash-achievements').innerHTML='<div class="text-sm text-muted text-center py-8">All achievements unlocked!</div>';return}
+  $('dash-achievements').innerHTML=next.map(a=>{
+    let progress=0;
+    if(a.id.includes('wpm_50'))progress=Math.min(100,(u.bestWpm||0)/50*100);
+    else if(a.id.includes('wpm_80'))progress=Math.min(100,(u.bestWpm||0)/80*100);
+    else if(a.id.includes('acc_95'))progress=Math.min(100,(u.bestAccuracy||0)/95*100);
+    else if(a.id.includes('acc_99'))progress=Math.min(100,(u.bestAccuracy||0)/99*100);
+    else if(a.id.includes('words_1k'))progress=Math.min(100,(u.totalWords||0)/1000*100);
+    else if(a.id.includes('words_10k'))progress=Math.min(100,(u.totalWords||0)/10000*100);
+    else if(a.id.includes('streak_7'))progress=Math.min(100,(u.streak||0)/7*100);
+    else if(a.id.includes('streak_30'))progress=Math.min(100,(u.streak||0)/30*100);
+    else if(a.id.includes('coins_1k'))progress=Math.min(100,(u.totalCoins||0)/1000*100);
+    else if(a.id.includes('coins_10k'))progress=Math.min(100,(u.totalCoins||0)/10000*100);
+    else if(a.id.includes('ref_10'))progress=Math.min(100,(u.referralCount||0)/10*100);
+    else if(a.id.includes('first_task'))progress=Math.min(100,(u.totalSessions||0)/1*100);
+    return `<div class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/[0.02] transition">
+      <div class="w-9 h-9 rounded-lg bg-${a.color}/10 flex items-center justify-center text-${a.color}"><i class="fas fa-${a.icon}"></i></div>
+      <div class="flex-1 min-w-0"><div class="text-sm font-medium truncate">${a.name}</div><div class="progress-bar mt-1.5"><div class="progress-fill bg-${a.color}" style="width:${Math.round(progress)}%"></div></div></div>
+      <div class="text-xs text-muted">${Math.round(progress)}%</div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== TYPING ENGINE ====================
+let antiCheat={pasteAttempts:0,suspiciousPatterns:0,avgKeyInterval:0,lastKeyTime:0,consecutiveFastKeys:0};
+
+function initTypingPage(){
+  resetTypingSession();
+  // Focus handling
+  const container=$('typing-text');
+  container.addEventListener('click',()=>{$('typing-input').focus()});
+  document.addEventListener('keydown',handleTypingKeyDown);
+}
+
+function resetTypingSession(){
+  const diff=$('typing-difficulty').value;
+  const lang=$('typing-lang').value;
+  const texts=TYPING_TEXTS[lang]||TYPING_TEXTS.en;
+  const pool=texts[diff]||texts.medium;
+  const text=pool[Math.floor(Math.random()*pool.length)];
+  state.typing={text,charIndex:0,mistakes:0,correctChars:0,totalChars:text.length,startTime:null,timerInterval:null,isActive:false,isFinished:false,earnedCoins:0,suspicionScore:0,keyTimes:[]};
+  antiCheat={pasteAttempts:0,suspiciousPatterns:0,avgKeyInterval:0,lastKeyTime:0,consecutiveFastKeys:0};
+  renderTypingText();
+  updateTypingStats();
+  $('typing-status').innerHTML='<span class="w-2 h-2 rounded-full bg-muted"></span><span class="text-sm text-muted">Press Start to begin</span>';
+  $('typing-start-btn').innerHTML='<i class="fas fa-play mr-1"></i>Start';
+  $('typing-start-btn').onclick=startTyping;
+  if(state.typing.timerInterval)clearInterval(state.typing.timerInterval);
+}
+
+function renderTypingText(){
+  const t=state.typing;
+  let html='';
+  for(let i=0;i<t.text.length;i++){
+    let cls='pending';
+    if(i<t.charIndex)cls=t.text[i]===t.originalText?.[i]||true?'correct':'incorrect'; // simplified
+    if(i===t.charIndex)cls='current';
+    html+=`<span class="typing-char ${cls}">${sanitize(t.text[i])}</span>`;
+  }
+  $('typing-text').innerHTML=html;
+  // Keep track of original for comparison
+  if(!t.originalText)t.originalText=t.text;
+}
+
+function startTyping(){
+  if(state.typing.isActive)return;
+  state.typing.isActive=true;
+  state.typing.startTime=Date.now();
+  $('typing-status').innerHTML='<span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span><span class="text-sm text-emerald">Typing in progress...</span>';
+  $('typing-start-btn').innerHTML='<i class="fas fa-stop mr-1"></i>Stop';
+  $('typing-start-btn').onclick=finishTyping;
+  $('typing-input').value='';
+  $('typing-input').focus();
+  // Timer
+  state.typing.timerInterval=setInterval(updateTypingTimer,100);
+}
+
+function handleTypingKeyDown(e){
+  if(state.currentPage!=='typing'||!state.typing.isActive||state.typing.isFinished)return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return; // block shortcuts
+
+  // Anti-cheat: detect paste
+  if((e.ctrlKey||e.metaKey)&&e.key==='v'){antiCheat.pasteAttempts++;if(antiCheat.pasteAttempts>=2)flagFraud('Paste detected multiple times');e.preventDefault();return}
+
+  const t=state.typing;
+  const now=Date.now();
+
+  if(antiCheat.lastKeyTime>0){
+    const interval=now-antiCheat.lastKeyTime;
+    t.keyTimes.push(interval);
+    // Anti-cheat: impossibly fast typing
+    if(interval<15){antiCheat.consecutiveFastKeys++;if(antiCheat.consecutiveFastKeys>20)flagFraud('Abnormally fast keystroke intervals detected')}
+    else{antiCheat.consecutiveFastKeys=0}
+  }
+  antiCheat.lastKeyTime=now;
+
+  if(e.key==='Backspace'){
+    if(t.charIndex>0){t.charIndex--;renderTypingText()}
+    e.preventDefault();return;
+  }
+
+  if(e.key.length!==1)return; // ignore non-printable
+
+  const expected=t.text[t.charIndex];
+  const inputChar=e.key;
+
+  if(inputChar===expected){
+    t.charIndex++;t.correctChars++;
+  }else{
+    t.charIndex++;t.mistakes++;
+    // Mark the character as incorrect
+    const chars=$('typing-text').querySelectorAll('.typing-char');
+    if(chars[t.charIndex-1]){chars[t.charIndex-1].classList.remove('pending','correct');chars[t.charIndex-1].classList.add('incorrect')}
+  }
+
+  renderTypingText();
+  updateTypingStats();
+
+  // Check completion
+  if(t.charIndex>=t.text.length){
+    finishTyping();
+  }
+}
+
+// Disable paste on typing input
+ $('typing-input').addEventListener('paste',e=>{e.preventDefault();antiCheat.pasteAttempts++;showToast('Paste is not allowed during typing tests','error');if(antiCheat.pasteAttempts>=2)flagFraud('Paste blocked multiple times')});
+
+function updateTypingTimer(){
+  const t=state.typing;
+  if(!t.startTime)return;
+  const elapsed=(Date.now()-t.startTime)/1000;
+  const min=Math.floor(elapsed/60);
+  const sec=Math.floor(elapsed%60);
+  $('live-timer').textContent=min+':'+(sec<10?'0':'')+sec;
+  // Calculate WPM
+  const wordsTyped=t.correctChars/5;
+  const wpm=elapsed>0?Math.round(wordsTyped/(elapsed/60)):0;
+  // Anti-cheat: flag unrealistic WPM
+  if(wpm>ANTI_CHEAT_THRESHOLD){t.suspicionScore+=1;if(t.suspicionScore>=3)flagFraud('WPM exceeded realistic threshold: '+wpm)}
+  $('live-wpm').textContent=Math.min(wpm,ANTI_CHEAT_THRESHOLD);
+  // Accuracy
+  const typed=t.charIndex;
+  const acc=typed>0?Math.round(((typed-t.mistakes)/typed)*100):100;
+  $('live-acc').textContent=acc+'%';
+  // Estimated coins
+  const diffMultiplier=$('typing-difficulty').value==='easy'?1:$('typing-difficulty').value==='medium'?1.5:2.5;
+  const estimatedCoins=Math.floor((t.correctChars/5)*diffMultiplier*(acc/100));
+  $('live-coins').textContent=estimatedCoins;
+  t.earnedCoins=estimatedCoins;
+}
+
+function updateTypingStats(){
+  const t=state.typing;
+  $('live-mistakes').textContent=t.mistakes;
+}
+
+function finishTyping(){
+  const t=state.typing;
+  if(t.isFinished)return;
+  t.isFinished=true;t.isActive=false;
+  if(t.timerInterval)clearInterval(t.timerInterval);
+
+  const elapsed=t.startTime?(Date.now()-t.startTime)/1000:0;
+  const wordsTyped=t.correctChars/5;
+  const wpm=elapsed>0?Math.round(wordsTyped/(elapsed/60)):0;
+  const typed=t.charIndex;
+  const acc=typed>0?Math.round(((typed-t.mistakes)/typed)*100):100;
+  const diffMultiplier=$('typing-difficulty').value==='easy'?1:$('typing-difficulty').value==='medium'?1.5:2.5;
+  const finalCoins=Math.max(0,Math.floor((t.correctChars/5)*diffMultiplier*(acc/100)));
+
+  // Anti-cheat final check
+  if(wpm>ANTI_CHEAT_THRESHOLD||t.suspicionScore>2){
+    showToast('Session flagged for review. Coins pending verification.','error');
+    flagFraud('Suspicious typing session: WPM='+wpm+', suspicion='+t.suspicionScore);
+    $('typing-status').innerHTML='<span class="w-2 h-2 rounded-full bg-accent"></span><span class="text-sm text-accent">Session under review</span>';
+    return;
+  }
+
+  // Save session
+  const session={id:genId(),userId:state.user.id,wpm,accuracy:acc,words:Math.floor(wordsTyped),mistakes:t.mistakes,duration:Math.round(elapsed),coins:finalCoins,difficulty:$('typing-difficulty').value,lang:$('typing-lang').value,time:Date.now()};
+  DB.addSession(session);
+
+  // Update user stats
+  const u=state.user;
+  const newTotalCoins=u.totalCoins+finalCoins;
+  const newUsd=newTotalCoins/COIN_RATE*0.10;
+  const updates={
+    totalCoins:newTotalCoins,
+    availableBalance:u.availableBalance+finalCoins/COIN_RATE*0.10,
+    totalWords:(u.totalWords||0)+Math.floor(wordsTyped),
+    totalSessions:(u.totalSessions||0)+1,
+    bestWpm:Math.max(u.bestWpm||0,wpm),
+    bestAccuracy:Math.max(u.bestAccuracy||0,acc),
+    todayCoins:(u.todayCoins||0)+finalCoins,
+    todayWords:(u.todayWords||0)+Math.floor(wordsTyped)
+  };
+  DB.updateUser(u.id,updates);
+  Object.assign(state.user,updates);
+
+  DB.addActivity({userId:u.id,type:'typing',desc:`Typed ${Math.floor(wordsTyped)} words at ${wpm} WPM (${acc}% accuracy)`,coins:finalCoins,time:Date.now()});
+
+  // Check achievements
+  checkAchievements();
+
+  // Show results
+  $('typing-status').innerHTML='<span class="w-2 h-2 rounded-full bg-emerald"></span><span class="text-sm text-emerald">Session complete!</span>';
+  $('typing-start-btn').innerHTML='<i class="fas fa-rotate-right mr-1"></i>New Task';
+  $('typing-start-btn').onclick=resetTypingSession;
+
+  showModal(`
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-2xl bg-emerald/10 flex items-center justify-center mx-auto mb-4"><i class="fas fa-check-circle text-emerald text-3xl"></i></div>
+      <h3 class="text-xl font-bold mb-1">Session Complete</h3>
+      <p class="text-muted text-sm mb-6">Great work! Here are your results:</p>
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div class="glass-sm p-4 text-center"><div class="text-2xl font-bold text-primary">${wpm}</div><div class="text-xs text-muted">WPM</div></div>
+        <div class="glass-sm p-4 text-center"><div class="text-2xl font-bold text-emerald">${acc}%</div><div class="text-xs text-muted">Accuracy</div></div>
+        <div class="glass-sm p-4 text-center"><div class="text-2xl font-bold text-purple">${Math.floor(wordsTyped)}</div><div class="text-xs text-muted">Words</div></div>
+        <div class="glass-sm p-4 text-center"><div class="text-2xl font-bold text-accent">+${finalCoins}</div><div class="text-xs text-muted">Coins</div></div>
+      </div>
+      <button class="btn-primary w-full" onclick="closeModal();resetTypingSession()">Start New Task</button>
+    </div>
+  `);
+}
+
+function flagFraud(reason){
+  if(!state.user)return;
+  DB.addFraudReport({id:genId(),userId:state.user.id,userName:state.user.name,reason,time:Date.now(),status:'pending'});
+  DB.addNotification({userId:'admin',type:'fraud',title:'Fraud Alert',desc:`${state.user.name}: ${reason}`,time:Date.now(),read:false});
+}
+
+// ==================== ACHIEVEMENTS ====================
+function checkAchievements(){
+  if(!state.user)return;
+  const u=state.user;
+  const unlocked=u.unlockedAchievements||[];
+  ACHIEVEMENTS.forEach(a=>{
+    if(!unlocked.includes(a.id)&&a.check(u)){
+      unlocked.push(a.id);
+      DB.updateUser(u.id,{unlockedAchievements:unlocked,totalCoins:u.totalCoins+a.coins,availableBalance:u.availableBalance+a.coins/COIN_RATE*0.10});
+      u.unlockedAchievements=unlocked;u.totalCoins+=a.coins;u.availableBalance+=a.coins/COIN_RATE*0.10;
+      DB.addActivity({userId:u.id,type:'achievement',desc:'Unlocked: '+a.name+' (+'+a.coins+' coins)',coins:a.coins,time:Date.now()});
+      DB.addNotification({userId:u.id,type:'achievement',title:'Achievement Unlocked!',desc:a.name+' - You earned '+a.coins+' bonus coins!',time:Date.now(),read:false});
+      showToast('Achievement: '+a.name+' (+ '+a.coins+' coins)','success');
+    }
+  });
+}
+
+function initAchievements(){
+  const u=state.user;
+  const unlocked=u.unlockedAchievements||[];
+  $('achievements-grid').innerHTML=ACHIEVEMENTS.map(a=>{
+    const done=unlocked.includes(a.id);
+    return `<div class="glass p-5 ${done?'glow-'+a.color:''} transition-all duration-300 ${done?'':'opacity-60'}">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-xl bg-${a.color}/10 flex items-center justify-center text-${a.color} text-xl ${done?'':'grayscale'}"><i class="fas fa-${a.icon}"></i></div>
+        <div><div class="font-semibold">${a.name}</div><div class="text-xs text-muted">${a.desc}</div></div>
+        ${done?'<span class="badge badge-green ml-auto">Done</span>':''}
+      </div>
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-accent font-semibold">+${a.coins} coins</span>
+        ${done?'<span class="text-xs text-muted">'+timeAgo(Date.now())+'</span>':'<span class="text-xs text-muted">Locked</span>'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== WALLET ====================
+function initWallet(){
+  const u=state.user;
+  const settings=DB.getSettings();
+  $('wallet-coins').textContent=formatNum(u.totalCoins);
+  $('wallet-coins-usd').textContent=formatUSD(u.totalCoins/settings.coinRate*0.10);
+  $('wallet-balance').textContent=formatUSD(u.availableBalance);
+  $('wallet-pending').textContent=formatUSD(u.pendingCoins||0);
+  $('wallet-rate').textContent=settings.coinRate+' coins = $0.10';
+  $('wallet-min').textContent=formatUSD(settings.minWithdraw);
+  $('wallet-max').textContent=formatUSD(settings.maxWithdrawDaily);
+  switchWalletTab('transactions',qs('#page-wallet .tab-btn.active'));
+}
+
+function switchWalletTab(tab,btn){
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const container=$('wallet-tab-content');
+  if(tab==='transactions'){
+    const sessions=DB.getSessions().filter(s=>s.userId===state.user.id);
+    const bonuses=DB.getActivities().filter(a=>a.userId===state.user.id&&a.type==='bonus');
+    const all=[...sessions.map(s=>({desc:`Typing session: ${s.wpm} WPM`,coins:s.coins,status:'completed',time:s.time})),...bonuses.map(b=>({desc:b.desc,coins:b.coins,status:'completed',time:b.time}))].sort((a,b)=>b.time-a.time);
+    if(!all.length){container.innerHTML='<table class="w-full text-sm"><thead><tr class="text-left text-muted border-b border-white/5"><th class="pb-3 font-medium">Description</th><th class="pb-3 font-medium">Coins</th><th class="pb-3 font-medium">Status</th><th class="pb-3 font-medium">Date</th></tr></thead><tbody><tr><td colspan="4" class="text-center py-8 text-muted">No transactions yet</td></tr></tbody></table>';return}
+    container.innerHTML=`<table class="w-full text-sm"><thead><tr class="text-left text-muted border-b border-white/5"><th class="pb-3 font-medium">Description</th><th class="pb-3 font-medium">Coins</th><th class="pb-3 font-medium">Status</th><th class="pb-3 font-medium">Date</th></tr></thead><tbody>${all.slice(0,20).map(t=>`<tr class="table-row border-b border-white/[0.03]"><td class="py-3">${sanitize(t.desc)}</td><td class="py-3 text-emerald font-mono">+${t.coins}</td><td class="py-3"><span class="badge badge-green">Completed</span></td><td class="py-3 text-muted">${timeAgo(t.time)}</td></tr>`).join('')}</tbody></table>`;
+  }else if(tab==='withdrawals'){
+    const withdrawals=DB.getWithdrawals().filter(w=>w.userId===state.user.id);
+    if(!withdrawals.length){container.innerHTML='<div class="text-sm text-muted text-center py-8">No withdrawal requests</div>';return}
+    container.innerHTML=`<table class="w-full text-sm"><thead><tr class="text-left text-muted border-b border-white/5"><th class="pb-3 font-medium">Amount</th><th class="pb-3 font-medium">Method</th><th class="pb-3 font-medium">Status</th><th class="pb-3 font-medium">Date</th></tr></thead><tbody>${withdrawals.map(w=>`<tr class="table-row border-b border-white/[0.03]"><td class="py-3 font-semibold">${formatUSD(w.amount)}</td><td class="py-3">${w.method}</td><td class="py-3"><span class="badge badge-${w.status==='approved'?'green':w.status==='rejected'?'red':'amber'}">${w.status}</span></td><td class="py-3 text-muted">${timeAgo(w.time)}</td></tr>`).join('')}</tbody></table>`;
+  }else{
+    const rewards=DB.getActivities().filter(a=>a.userId===state.user.id&&a.type==='achievement');
+    if(!rewards.length){container.innerHTML='<div class="text-sm text-muted text-center py-8">No rewards yet</div>';return}
+    container.innerHTML=`<div class="space-y-3">${rewards.map(r=>`<div class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.02]"><div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center text-accent"><i class="fas fa-medal"></i></div><div class="flex-1"><div class="text-sm font-medium">${sanitize(r.desc)}</div><div class="text-xs text-muted">${timeAgo(r.time)}</div></div><div class="text-sm font-semibold text-accent">+${r.coins}</div></div>`).join('')}</div>`;
+  }
+}
+
+function showWithdrawModal(){
+  const u=state.user;const settings=DB.getSettings();
+  showModal(`
+    <h3 class="text-lg font-bold mb-4">Request Withdrawal</h3>
+    <div class="space-y-4">
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Available Balance</label><div class="text-2xl font-bold text-emerald">${formatUSD(u.availableBalance)}</div></div>
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Withdrawal Method</label>
+        <select class="input-field" id="wd-method"><option value="PayPal">PayPal</option><option value="Wise">Wise</option><option value="Payoneer">Payoneer</option><option value="Binance Pay">Binance Pay</option><option value="USDT (TRC20)">USDT (TRC20)</option></select>
+      </div>
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Amount (USD)</label><input type="number" class="input-field" id="wd-amount" placeholder="Min ${formatUSD(settings.minWithdraw)}" min="${settings.minWithdraw}" max="${Math.min(u.availableBalance,settings.maxWithdrawDaily)}" step="0.01"></div>
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Payment Details</label><input type="text" class="input-field" id="wd-details" placeholder="Email address or wallet address"></div>
+      <p class="text-xs text-muted">Min: ${formatUSD(settings.minWithdraw)} | Max: ${formatUSD(settings.maxWithdrawDaily)}/day | Processing: 24-48h</p>
+      <button class="btn-emerald w-full" onclick="submitWithdrawal()"><i class="fas fa-paper-plane mr-2"></i>Submit Request</button>
+    </div>
+  `);
+}
+
+function submitWithdrawal(){
+  const method=$('wd-method').value;
+  const amount=parseFloat($('wd-amount').value);
+  const details=$('wd-details').value.trim();
+  const settings=DB.getSettings();
+  if(!amount||amount<settings.minWithdraw){showToast('Minimum withdrawal is '+formatUSD(settings.minWithdraw),'error');return}
+  if(amount>state.user.availableBalance){showToast('Insufficient balance','error');return}
+  if(amount>settings.maxWithdrawDaily){showToast('Daily limit is '+formatUSD(settings.maxWithdrawDaily),'error');return}
+  if(!details){showToast('Please enter payment details','error');return}
+  const wd={id:genId(),userId:state.user.id,userName:state.user.name,amount,method,details,status:'pending',time:Date.now()};
+  DB.addWithdrawal(wd);
+  DB.updateUser(state.user.id,{availableBalance:state.user.availableBalance-amount,pendingCoins:(state.user.pendingCoins||0)+amount});
+  state.user.availableBalance-=amount;
+  DB.addActivity({userId:state.user.id,type:'withdrawal',desc:`Withdrawal request: ${formatUSD(amount)} via ${method}`,coins:0,time:Date.now()});
+  DB.addNotification({userId:'admin',type:'withdrawal',title:'New Withdrawal Request',desc:`${state.user.name} requested ${formatUSD(amount)} via ${method}`,time:Date.now(),read:false});
+  closeModal();showToast('Withdrawal request submitted!','success');initWallet();
+}
+
+// ==================== LEADERBOARD ====================
+function initLeaderboard(){switchLeaderboard('daily',qs('#page-leaderboard .tab-btn.active'))}
+
+function switchLeaderboard(period,btn){
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  let users=FAKE_USERS.map(u=>({...u,coins:Math.floor(u.coins*(0.7+Math.random()*0.6))}));
+  if(state.user){users.push({name:state.user.name+' (You)',wpm:state.user.bestWpm||0,accuracy:state.user.bestAccuracy||0,coins:state.user.totalCoins,isUser:true})}
+  users.sort((a,b)=>b.coins-a.coins);
+  // Podium
+  const top3=users.slice(0,3);
+  const podiumOrder=[1,0,2]; // 2nd, 1st, 3rd
+  const medals=['🥈','🥇','🥉'];
+  const sizes=['w-16 h-16','w-20 h-20','w-14 h-14'];
+  $('leaderboard-podium').innerHTML=podiumOrder.map((i,pos)=>{
+    const u=top3[i];if(!u)return '';
+    return `<div class="flex flex-col items-center ${pos===1?'-mt-4':''}">
+      <div class="${sizes[pos]} rounded-2xl ${u.isUser?'bg-gradient-to-br from-primary to-emerald':'bg-gradient-to-br from-surface-light to-surface'} flex items-center justify-center text-2xl font-bold mb-2">${u.name.charAt(0)}</div>
+      <div class="text-sm font-semibold ${u.isUser?'text-primary':''}">${u.name.split(' (')[0]}</div>
+      <div class="text-xs text-accent font-mono">${formatNum(u.coins)} coins</div>
+      <div class="text-lg mt-1">${medals[pos]}</div>
+    </div>`;
+  }).join('');
+  // Table
+  $('leaderboard-table').innerHTML=users.slice(3).map((u,i)=>`
+    <tr class="table-row border-b border-white/[0.03] ${u.isUser?'bg-primary/5':''}">
+      <td class="py-3 font-mono text-muted">#${i+4}</td>
+      <td class="py-3 font-medium ${u.isUser?'text-primary':''}">${sanitize(u.name)}</td>
+      <td class="py-3 font-mono">${u.wpm}</td>
+      <td class="py-3 font-mono">${u.accuracy}%</td>
+      <td class="py-3 font-mono text-accent">${formatNum(u.coins)}</td>
+    </tr>
+  `).join('');
+}
+
+// ==================== REFERRALS ====================
+function initReferrals(){
+  const u=state.user;
+  const link=window.location.origin+'?ref='+u.referralCode;
+  $('referral-link').value=link;
+  $('referral-code').textContent=u.referralCode;
+  $('ref-total').textContent=u.referralCount||0;
+  $('ref-active').textContent=Math.max(0,Math.floor((u.referralCount||0)*0.7));
+  $('ref-earnings').textContent=formatNum(u.referralEarnings||0);
+  $('ref-rate').textContent=u.referralCount>0?Math.round(Math.min(100,(u.referralCount||0)/50*100))+'%':'0%';
+  // List referred users (simulated)
+  const referred=DB.getUsers().filter(u2=>u2.referredBy===u.referralCode);
+  if(!referred.length){$('referral-list').innerHTML='<div class="text-sm text-muted text-center py-8">No referrals yet. Share your link to start earning!</div>';return}
+  $('referral-list').innerHTML=referred.map(r=>`
+    <div class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.02]">
+      <div class="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-semibold">${r.name.charAt(0)}</div>
+      <div class="flex-1"><div class="text-sm font-medium">${sanitize(r.name)}</div><div class="text-xs text-muted">Joined ${timeAgo(r.createdAt)}</div></div>
+      <div class="text-xs text-emerald">Active</div>
+    </div>
+  `).join('');
+}
+
+function copyReferralLink(){
+  navigator.clipboard.writeText($('referral-link').value).then(()=>showToast('Referral link copied!','success')).catch(()=>showToast('Failed to copy','error'));
+}
+
+// ==================== NOTIFICATIONS ====================
+function initNotifications(){
+  const notifs=DB.getNotifications().filter(n=>n.userId===state.user.id||((state.user.role==='admin')&&n.userId==='admin'));
+  if(!notifs.length){$('notifications-list').innerHTML='<div class="text-sm text-muted text-center py-12"><i class="fas fa-bell-slash text-3xl mb-3 block opacity-30"></i>No notifications</div>';return}
+  $('notifications-list').innerHTML=notifs.map(n=>`
+    <div class="glass p-4 flex items-start gap-3 ${n.read?'opacity-60':''}">
+      <div class="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center ${n.type==='achievement'?'bg-accent/10 text-accent':n.type==='bonus'?'bg-emerald/10 text-emerald':n.type==='fraud'?'bg-danger/10 text-danger':'bg-primary/10 text-primary'}">
+        <i class="fas fa-${n.type==='achievement'?'medal':n.type==='bonus'?'gift':n.type==='fraud'?'shield-exclamation':n.type==='withdrawal'?'money-bill-transfer':'info-circle'}"></i>
+      </div>
+      <div class="flex-1 min-w-0"><div class="font-medium text-sm">${sanitize(n.title)}</div><div class="text-xs text-muted mt-0.5">${sanitize(n.desc)}</div><div class="text-xs text-muted mt-1">${timeAgo(n.time)}</div></div>
+      ${!n.read?'<span class="w-2 h-2 rounded-full bg-primary flex-shrink-0 mt-2"></span>':''}
+    </div>
+  `).join('');
+}
+
+function updateNotifBadge(){
+  const count=DB.getNotifications().filter(n=>n.userId===state.user.id&&!n.read).length;
+  const badge=$('notif-badge');
+  if(count>0){badge.style.display='flex';badge.textContent=count}else{badge.style.display='none'}
+}
+
+function markAllRead(){
+  DB.markNotificationsRead();updateNotifBadge();initNotifications();showToast('All notifications marked as read','success');
+}
+
+// ==================== ADMIN PANEL ====================
+function initAdmin(){switchAdminTab('users',qs('#page-admin .tab-btn.active'))}
+
+function switchAdminTab(tab,btn){
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const c=$('admin-tab-content');
+  const users=DB.getUsers();
+  const settings=DB.getSettings();
+  const withdrawals=DB.getWithdrawals();
+  const frauds=DB.getFraudReports();
+
+  // Update stats
+  $('admin-users').textContent=users.length;
+  $('admin-coins').textContent=formatNum(users.reduce((s,u)=>s+u.totalCoins,0));
+  $('admin-pending').textContent=withdrawals.filter(w=>w.status==='pending').length;
+  $('admin-fraud').textContent=frauds.filter(f=>f.status==='pending').length;
+
+  if(tab==='users'){
+    c.innerHTML=`<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-muted border-b border-white/5"><th class="pb-3 font-medium">User</th><th class="pb-3 font-medium">Coins</th><th class="pb-3 font-medium">Balance</th><th class="pb-3 font-medium">Sessions</th><th class="pb-3 font-medium">Status</th><th class="pb-3 font-medium">Actions</th></tr></thead><tbody>${users.map(u=>`<tr class="table-row border-b border-white/[0.03]">
+      <td class="py-3"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-xs font-bold">${u.name.charAt(0)}</div><div><div class="font-medium text-sm">${sanitize(u.name)}</div><div class="text-xs text-muted">${sanitize(u.email)}</div></div></div></td>
+      <td class="py-3 font-mono">${formatNum(u.totalCoins)}</td><td class="py-3 font-mono text-emerald">${formatUSD(u.availableBalance)}</td><td class="py-3 font-mono">${u.totalSessions||0}</td>
+      <td class="py-3"><span class="badge ${u.banned?'badge-red':'badge-green'}">${u.banned?'Banned':'Active'}</span></td>
+      <td class="py-3"><div class="flex gap-1">
+        <button class="text-xs px-2 py-1 rounded-lg ${u.banned?'bg-emerald/10 text-emerald':'bg-danger/10 text-danger'} hover:opacity-80" onclick="adminToggleBan('${u.id}',${!u.banned})">${u.banned?'Unban':'Ban'}</button>
+        <button class="text-xs px-2 py-1 rounded-lg bg-primary/10 text-primary hover:opacity-80" onclick="adminAdjustCoins('${u.id}')">Coins</button>
+      </div></td></tr>`).join('')}</tbody></table></div>`;
+  }else if(tab==='withdrawals'){
+    const pending=withdrawals.filter(w=>w.status==='pending');
+    const others=withdrawals.filter(w=>w.status!=='pending');
+    c.innerHTML=`${pending.length?'<h4 class="font-semibold text-accent mb-3">Pending ('+pending.length+')</h4><div class="space-y-3 mb-6">'+pending.map(w=>`<div class="glass-sm p-4 flex flex-col md:flex-row md:items-center gap-3">
+      <div class="flex-1"><div class="font-medium">${sanitize(w.userName)}</div><div class="text-sm text-muted">${w.method} | ${sanitize(w.details)}</div><div class="text-xs text-muted">${timeAgo(w.time)}</div></div>
+      <div class="text-xl font-bold text-accent">${formatUSD(w.amount)}</div>
+      <div class="flex gap-2"><button class="btn-emerald text-xs py-2 px-4" onclick="adminProcessWithdrawal('${w.id}','approved')">Approve</button><button class="btn-danger text-xs py-2 px-4" onclick="adminProcessWithdrawal('${w.id}','rejected')">Reject</button></div>
+    </div>`).join('')+'</div>':'<div class="text-sm text-muted text-center py-4 mb-6">No pending withdrawals</div>'}
+    ${others.length?'<h4 class="font-semibold text-muted mb-3">Processed</h4><div class="space-y-2">'+others.slice(0,10).map(w=>`<div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] text-sm">
+      <div><span class="font-medium">${sanitize(w.userName)}</span> <span class="text-muted">- ${w.method}</span></div>
+      <div class="flex items-center gap-3"><span class="font-mono">${formatUSD(w.amount)}</span><span class="badge badge-${w.status==='approved'?'green':'red'}">${w.status}</span></div>
+    </div>`).join('')+'</div>':''}`;
+  }else if(tab==='settings'){
+    c.innerHTML=`<div class="max-w-lg space-y-5">
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Site Name</label><input type="text" class="input-field" id="set-name" value="${sanitize(settings.siteName)}"></div>
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Coin Conversion Rate (coins per $0.10)</label><input type="number" class="input-field" id="set-rate" value="${settings.coinRate}" min="1"></div>
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Minimum Withdrawal ($)</label><input type="number" class="input-field" id="set-min" value="${settings.minWithdraw}" min="1" step="0.01"></div>
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Maximum Daily Withdrawal ($)</label><input type="number" class="input-field" id="set-max" value="${settings.maxWithdrawDaily}" min="1" step="0.01"></div>
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Referral Bonus (%)</label><input type="number" class="input-field" id="set-ref" value="${Math.round(settings.referralBonus*100)}" min="0" max="50"></div>
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Daily Coin Limit per User</label><input type="number" class="input-field" id="set-limit" value="${settings.dailyCoinLimit}" min="100"></div>
+      <div class="flex items-center gap-3"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-primary w-4 h-4" id="set-auto" ${settings.autoApprove?'checked':''}><span class="text-sm">Auto-approve withdrawals</span></label></div>
+      <button class="btn-primary" onclick="saveAdminSettings()"><i class="fas fa-save mr-2"></i>Save Settings</button>
+    </div>`;
+  }else if(tab==='fraud'){
+    c.innerHTML=frauds.length?`<div class="space-y-3">${frauds.map(f=>`<div class="glass-sm p-4 flex flex-col md:flex-row md:items-center gap-3">
+      <div class="flex-1"><div class="font-medium">${sanitize(f.userName)}</div><div class="text-sm text-danger"><i class="fas fa-triangle-exclamation mr-1"></i>${sanitize(f.reason)}</div><div class="text-xs text-muted">${timeAgo(f.time)}</div></div>
+      <div class="flex gap-2">
+        <button class="text-xs px-3 py-1.5 rounded-lg bg-danger/10 text-danger hover:opacity-80" onclick="adminBanFromFraud('${f.userId}')">Ban User</button>
+        <button class="text-xs px-3 py-1.5 rounded-lg bg-emerald/10 text-emerald hover:opacity-80" onclick="dismissFraud('${f.id}')">Dismiss</button>
+      </div>
+    </div>`).join('')}</div>`:'<div class="text-sm text-muted text-center py-8"><i class="fas fa-shield-check text-3xl mb-3 block text-emerald opacity-30"></i>No fraud reports</div>';
+  }else if(tab==='content'){
+    const diffs=['easy','medium','hard'];
+    const langs=Object.keys(TYPING_TEXTS);
+    c.innerHTML=`<div class="space-y-4">
+      <h4 class="font-semibold">Typing Content Management</h4>
+      <div class="grid md:grid-cols-2 gap-4">${diffs.map(d=>`<div class="glass-sm p-4"><h5 class="font-medium mb-2 capitalize">${d}</h5>${langs.map(l=>`<div class="text-xs text-muted mb-1">${l.toUpperCase()}: ${TYPING_TEXTS[l][d]?.length||0} texts</div>`).join('')}</div>`).join('')}</div>
+      <div class="glass-sm p-4"><h5 class="font-medium mb-2">Add New Text</h5>
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <select class="input-field text-sm" id="ct-diff">${diffs.map(d=>`<option value="${d}">${d}</option>`).join('')}</select>
+            <select class="input-field text-sm" id="ct-lang">${langs.map(l=>`<option value="${l}">${l}</option>`).join('')}</select>
+          </div>
+          <textarea class="input-field h-32 resize-none" id="ct-text" placeholder="Enter typing text..."></textarea>
+          <button class="btn-primary text-sm" onclick="addContent()"><i class="fas fa-plus mr-1"></i>Add Text</button>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+function adminToggleBan(userId,banned){
+  DB.updateUser(userId,{banned});
+  if(banned&&state.user&&userId===state.user.id){logout();showToast('Your account has been suspended','error');return}
+  showToast(banned?'User banned':'User unbanned','success');initAdmin();
+}
+
+function adminAdjustCoins(userId){
+  showModal(`<h3 class="text-lg font-bold mb-4">Adjust Coins</h3>
+    <div class="space-y-4">
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Amount (positive to add, negative to remove)</label><input type="number" class="input-field" id="adj-coins" placeholder="e.g. 500 or -100"></div>
+      <div><label class="text-sm font-medium text-gray-300 mb-1.5 block">Reason</label><input type="text" class="input-field" id="adj-reason" placeholder="Manual adjustment"></div>
+      <button class="btn-primary w-full" onclick="applyCoinAdjustment('${userId}')">Apply</button>
+    </div>`);
+}
+
+function applyCoinAdjustment(userId){
+  const amount=parseInt($('adj-coins').value);
+  const reason=$('adj-reason').value.trim();
+  if(!amount){showToast('Enter an amount','error');return}
+  const user=DB.getUser(userId);
+  if(!user){showToast('User not found','error');return}
+  const newCoins=Math.max(0,user.totalCoins+amount);
+  const newUsd=newCoins/DB.getSettings().coinRate*0.10;
+  DB.updateUser(userId,{totalCoins:newCoins,availableBalance:newUsd});
+  DB.addActivity({userId,type:'admin_adjust',desc:`Admin: ${reason||'Coin adjustment'} (${amount>0?'+':''}${amount})`,coins:amount,time:Date.now()});
+  closeModal();showToast(`Adjusted ${amount>0?'+':''}${amount} coins for ${user.name}`,'success');initAdmin();
+}
+
+function adminProcessWithdrawal(id,status){
+  DB.updateWithdrawal(id,{status});
+  const wd=DB.getWithdrawals().find(w=>w.id===id);
+  if(wd&&status==='rejected'){
+    // Refund
+    const user=DB.getUser(wd.userId);
+    if(user){DB.updateUser(wd.userId,{availableBalance:user.availableBalance+wd.amount,pendingCoins:Math.max(0,(user.pendingCoins||0)-wd.amount)})}
+  }
+  if(wd){DB.addNotification({userId:wd.userId,type:'withdrawal',title:'Withdrawal '+status.charAt(0).toUpperCase()+status.slice(1),desc:`Your withdrawal of ${formatUSD(wd.amount)} via ${wd.method} has been ${status}.`,time:Date.now(),read:false})}
+  showToast('Withdrawal '+status,'success');initAdmin();
+}
+
+function saveAdminSettings(){
+  const settings={
+    siteName:$('set-name').value.trim()||'Type2Earn',
+    coinRate:parseInt($('set-rate').value)||100,
+    minWithdraw:parseFloat($('set-min').value)||5,
+    maxWithdrawDaily:parseFloat($('set-max').value)||50,
+    referralBonus:parseInt($('set-ref').value)/100||0.10,
+    dailyCoinLimit:parseInt($('set-limit').value)||5000,
+    autoApprove:$('set-auto').checked
+  };
+  DB.setSettings(settings);showToast('Settings saved successfully','success');
+}
+
+function adminBanFromFraud(userId){
+  adminToggleBan(userId,true);dismissFraud('');
+}
+
+function dismissFraud(id){
+  if(id){const fs=DB.getFraudReports();const i=fs.findIndex(f=>f.id===id);if(i>=0){fs[i].status='dismissed';DB.set('fraud',fs)}}
+  showToast('Fraud report dismissed','success');initAdmin();
+}
+
+function addContent(){
+  const diff=$('ct-diff').value;
+  const lang=$('ct-lang').value;
+  const text=$('ct-text').value.trim();
+  if(!text){showToast('Enter some text','error');return}
+  if(!TYPING_TEXTS[lang][diff])TYPING_TEXTS[lang][diff]=[];
+  TYPING_TEXTS[lang][diff].push(text);
+  $('ct-text').value='';
+  showToast('Text added successfully','success');initAdmin();
+}
+
+// ==================== SESSION RESTORE ====================
+function restoreSession(){
+  const session=DB.get('session');
+  if(session){
+    const user=DB.getUser(session.userId);
+    if(user&&!user.banned){
+      state.user=user;
+      $('main-nav').style.display='flex';
+      if(user.role==='admin'){$('admin-nav-link').style.display='flex';$('admin-nav-link-mobile').style.display='flex'}
+      $('nav-avatar').textContent=user.name.charAt(0).toUpperCase();
+      $('nav-username').textContent=user.name.split(' ')[0];
+      checkDailyBonus(user);
+      navigate('dashboard');
+      return true;
+    }
+  }
+  return false;
+}
+
+// ==================== INITIALIZATION ====================
+function init(){
+  initParticles();
+  // Create default admin if no users exist
+  const users=DB.getUsers();
+  if(!users.length){
+    const admin={id:'admin_001',name:'Admin',email:'admin@type2earn.com',password:hashPassword('admin123'),role:'admin',banned:false,totalCoins:0,availableBalance:0,pendingCoins:0,totalWords:0,totalSessions:0,bestWpm:0,bestAccuracy:0,streak:0,lastActiveDate:null,todayCoins:0,todayWords:0,referralCode:'ADMIN001',referredBy:null,referralCount:0,referralEarnings:0,unlockedAchievements:[],createdAt:Date.now()-86400000,dailyBonusClaimed:null,weeklyBonusClaimed:null,monthlyBonusClaimed:null};
+    DB.setUsers([admin]);
+  }
+  // Check for referral in URL
+  const urlParams=new URLSearchParams(window.location.search);
+  const refCode=urlParams.get('ref');
+  if(refCode){
+    sessionStorage.setItem('t2e_ref',refCode);
+  }
+  // Try restore session
+  if(!restoreSession()){
+    navigate('landing');
+  }
+  // Window resize handler for chart
+  window.addEventListener('resize',()=>{
+    if(state.currentPage==='dashboard')drawEarningsChart('week');
+  });
+  // Keyboard shortcut: Escape to close modal
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+  // Override register to handle referral
+  const origRegister=handleRegister;
+  window.handleRegister=function(e){
+    e.preventDefault();
+    const name=$('reg-name').value.trim();
+    const email=$('reg-email').value.trim().toLowerCase();
+    const pw=$('reg-password').value;
+    const confirm=$('reg-confirm').value;
+    if(!name||!email||!pw||!confirm){showToast('Please fill in all fields','error');return}
+    if(pw.length<8){showToast('Password must be at least 8 characters','error');return}
+    if(pw!==confirm){showToast('Passwords do not match','error');return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Invalid email format','error');return}
+    const users=DB.getUsers();
+    if(users.find(u=>u.email===email)){showToast('An account with this email already exists','error');return}
+    const refCode=sessionStorage.getItem('t2e_ref');
+    let referredBy=null;
+    if(refCode){
+      const referrer=users.find(u=>u.referralCode===refCode);
+      if(referrer){referredBy=refCode;DB.updateUser(referrer.id,{referralCount:(referrer.referralCount||0)+1})}
+    }
+    const newUser={id:genId(),name,email,password:hashPassword(pw),role:'user',banned:false,totalCoins:50,availableBalance:50/COIN_RATE*0.10,pendingCoins:0,totalWords:0,totalSessions:0,bestWpm:0,bestAccuracy:0,streak:0,lastActiveDate:null,todayCoins:0,todayWords:0,referralCode:genReferralCode(),referredBy,referralCount:0,referralEarnings:0,unlockedAchievements:[],createdAt:Date.now(),dailyBonusClaimed:null,weeklyBonusClaimed:null,monthlyBonusClaimed:null};
+    users.push(newUser);DB.setUsers(users);
+    DB.addActivity({userId:newUser.id,type:'signup',desc:'Account created'+(referredBy?' (referred)':''),coins:50,time:Date.now()});
+    DB.addNotification({userId:newUser.id,type:'welcome',title:'Welcome to Type2Earn!',desc:'You received 50 bonus coins. Start typing to earn more!',time:Date.now(),read:false});
+    if(referredBy){showToast('Account created with referral bonus! +50 coins','success')}
+    else{showToast('Account created! You received 50 bonus coins.','success')}
+    state.user=newUser;
+    DB.set('session',{userId:newUser.id,token:genId(),device:navigator.userAgent,loginTime:Date.now()});
+    $('main-nav').style.display='flex';
+    $('nav-avatar').textContent=newUser.name.charAt(0).toUpperCase();
+    $('nav-username').textContent=newUser.name.split(' ')[0];
+    sessionStorage.removeItem('t2e_ref');
+    navigate('dashboard');
+  };
+}
+
+// Start app
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
